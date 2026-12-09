@@ -494,7 +494,8 @@ body.dark .tg.go b,body.dark .tg.go span{color:#93c5fd}body.dark .tg.back b,body
 .kt.go,body.dark .kt.go{background:#1d4ed8;color:#fff}.kt.back,body.dark .kt.back{background:#ea580c;color:#fff}
 
 .hero .hk{color:#fff}.hcs{align-items:start}.hmore{border:0;border-radius:10px;padding:8px;font:inherit;font-size:14px;font-weight:600;background:rgba(255,255,255,.9);color:#1e3a8a;cursor:pointer}body.dark .hmore{background:#1e293b;color:#a5b4fc}
-</style>
+.cda{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cdp{font-size:15px!important;font-weight:700;padding:5px 12px;border-radius:999px;line-height:1.2;white-space:nowrap}
+.cdp.u1{background:#fff;color:#1e3a8a}.cdp.u2{background:#fbbf24;color:#422006}.cdp.u3{background:#ef4444;color:#fff;animation:cdpz 1.2s infinite}@keyframes cdpz{50%{box-shadow:0 0 0 6px rgba(239,68,68,.35)}}</style>
 </head>
 <body>
 <header>
@@ -691,7 +692,7 @@ function filtered(){
   const q=S.q.trim().toLowerCase().replace(/^อ\.\s*/,'');
   return S.trips.filter(t=>{
     for(const d of DIMS){const sel=S.F[d.k];if(sel&&sel.size&&!vals(d,t).some(v=>sel.has(v)))return false}
-    if(q){const hay=(t.raw+' '+t.plateGo+' '+t.plateBack+' '+(t.plateGo+t.plateBack).replace(/-/g,'')+' '+t.driverGo+' '+t.driverBack+' '+t.remark).toLowerCase();if(!hay.includes(q))return false}
+    if(q){const hay=(t.raw+' '+(t.rooms||[]).join(' ')+' '+t.plateGo+' '+t.plateBack+' '+(t.plateGo+t.plateBack).replace(/-/g,'')+' '+t.driverGo+' '+t.driverBack+' '+t.remark).toLowerCase();if(!hay.includes(q))return false}
     return true;
   });
 }
@@ -816,7 +817,7 @@ function renderHero(L){
   if(!ev.length){h.innerHTML=`<div class="hero done"><div class="hk">✅ วันนี้ถึงเวลาออกและกลับครบทุกเที่ยวตามตารางแล้ว</div></div>`;return}
   const times=[...new Set(ev.map(e=>e.tm))].slice(0,3);
   const cols=times.map((tm,i)=>{const grp=mergeEv(ev.filter(e=>e.tm===tm)),nG=grp.filter(g=>g.k==='go').length,nB=grp.length-nG;
-    return `<div class="hc ${i?'later':''}"><div class="hch"><div><b>${tm} น.</b>${isToday?`<span>อีก ${dur(mins(tm)-mins(hm))}</span>`:''}</div><div class="hcn">${nG?`<span class="kt go">→ ไป ${nG}</span>`:''}${nB?`<span class="kt back">← กลับ ${nB}</span>`:''}</div></div>
+    return `<div class="hc ${i?'later':''}"><div class="hch"><div class="cda"><b>${tm} น.</b>${isToday?`<span class="cdp ${(()=>{const m=mins(tm)-mins(hm);return m<=15?'u3':m<=60?'u2':'u1'})()}">⏱ อีก ${dur(mins(tm)-mins(hm))}</span>`:''}</div><div class="hcn">${nG?`<span class="kt go">→ ไป ${nG}</span>`:''}${nB?`<span class="kt back">← กลับ ${nB}</span>`:''}</div></div>
       <div class="hlist">${grp.slice(0,HMAX).map(heroRow).join('')}${grp.length>HMAX?(S.heroMore.has(tm)?grp.slice(HMAX).map(heroRow).join('')+`<button class="hmore" onclick="heroMore('${tm}')">ย่อ ▴</button>`:`<button class="hmore" onclick="heroMore('${tm}')">ดูอีก ${grp.length-HMAX} คัน ▾</button>`):''}</div></div>`}).join('');
   h.innerHTML=`<div class="hero"><div class="hk">${isToday?'⏰ ถัดไป '+times.length+' รอบเวลา':'🗓️ '+esc(thDate(S.from,{weekday:'long',day:'numeric',month:'long'}))+' · '+times.length+' รอบเวลาแรก'}</div><div class="hcs">${cols}</div></div>`;
 }
