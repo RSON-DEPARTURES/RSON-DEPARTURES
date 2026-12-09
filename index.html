@@ -394,10 +394,10 @@ body.dark .hm{background:rgba(15,23,42,.75);color:#e5e7eb}
 .vtag{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
 .dg .bar-row{grid-template-columns:minmax(0,1.4fr) 1fr 40px}.dlg{min-width:150px}
 @media(max-width:860px){.dfl{position:static;gap:5px}.dfl .seg button{padding:5px 9px;font-size:13px}.dfl .lab{min-width:0;flex:1;font-size:14px;white-space:nowrap}.dfl .seg{order:-1;width:100%}.dfl .seg button{flex:1}
- .dfl .sp{display:none}.dfl{display:grid;grid-template-columns:38px 1fr 38px 40px 40px;gap:6px}
+ .dfl .sp{display:none}.dfl{display:grid;grid-template-columns:34px minmax(0,1fr) 34px 36px 36px 36px;gap:5px}
  .dfl .seg,#dCus{grid-column:1/-1}.dfl .seg{display:flex}#dCus{justify-content:center}
- .dfl .nv{width:38px;height:38px}.dfl .lab{background:var(--pan);border:1px solid var(--line);border-radius:10px;height:38px;display:flex;align-items:center;justify-content:center;font-size:14.5px;overflow:hidden}
- .dfl .btn.ex{width:40px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;font-size:17px}.dfl .btn.ex span{display:none}.kc b{font-size:22px}.dg{grid-template-columns:1fr}}
+ .dfl .nv{width:34px;height:38px}.dfl .lab{background:var(--pan);border:1px solid var(--line);border-radius:10px;height:38px;display:flex;align-items:center;justify-content:center;font-size:14.5px;overflow:hidden}
+ .dfl .btn.ex{width:36px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;font-size:17px}.dfl .btn.ex span{display:none}.kc b{font-size:22px}.dg{grid-template-columns:1fr}}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body>*:not(#execOvl){display:none!important}#execOvl{position:static;background:none;display:block!important}#execOvl .ovlbox{max-height:none;overflow:visible;max-width:none}
  .dfl button,.dfl input,.dfl .seg,#execBody>.card,#execMe,#execClose,#cpBox,.noprint{display:none!important}.dg .card{break-inside:avoid}}
 .kpi2 .box{flex:1;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
@@ -515,7 +515,7 @@ body.dark .rss button{color:#334155}body.dark .rss button.on{color:#f59e0b}
 .sv input::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
 .sv input:checked{background:#16a34a!important}.sv input:checked::after{left:23px}.sv input:disabled{opacity:.5;cursor:not-allowed}
 .svq{display:block;margin-top:10px;font-size:14px}.svq select{font:inherit;font-size:14px;padding:5px 8px;border:1.5px solid var(--line);border-radius:9px;background:var(--pan);color:var(--txt);margin:0 4px}
-.anav{margin:10px 0}.lmode{display:flex;background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px;max-width:360px}.lmode button{flex:1;border:0;background:none;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:var(--mut);cursor:pointer}.lmode button.on{background:var(--time);color:#fff;font-weight:600}
+.anav{margin:10px 0}.arow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 2px;border-bottom:1px solid var(--line)}.arow:last-child{border-bottom:0}.mut{color:var(--mut)}.lmode{display:flex;background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px;max-width:360px}.lmode button{flex:1;border:0;background:none;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:var(--mut);cursor:pointer}.lmode button.on{background:var(--time);color:#fff;font-weight:600}
 .uact{white-space:nowrap;text-align:right}.uact button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--pan);color:var(--time);border-radius:8px;padding:4px 8px;margin-left:4px;cursor:pointer}.uact .del{color:var(--red)}
 .ufg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:10px}.svf select{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--pan);color:var(--txt)}
 @media(max-width:700px){.ufg{grid-template-columns:1fr}.ut thead{display:none}.ut tr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 4px;border-bottom:1px solid var(--line)}.ut td{border:0!important;padding:0!important}.ut td:nth-child(3){grid-row:1;grid-column:2;text-align:right}.ut td:nth-child(2),.ut td:nth-child(4){grid-column:1/-1;font-size:13.5px}.ut td:nth-child(4){font-size:12px}.ut td:nth-child(4)::before{content:'เข้าใช้ล่าสุด '}.uact{grid-column:1/-1;text-align:left!important;margin-top:6px}.uact button{margin:0 6px 0 0}}
@@ -621,7 +621,7 @@ body.dark .rss button{color:#334155}body.dark .rss button.on{color:#f59e0b}
           <button class="btn" id="cpGo">บันทึกรหัสใหม่</button></div>
         <div id="execMsg" style="font-size:13px;color:var(--red);margin-top:6px"></div>
       </div>
-      <div id="admNav" class="anav" style="display:none"><div class="lmode" style="max-width:520px"><button data-v="dash">📊 แดชบอร์ด</button><button data-v="users">👥 ผู้ใช้งาน</button><button data-v="survey">⭐ แบบประเมิน</button></div></div>
+      <div id="admNav" class="anav" style="display:none"><div class="lmode" style="max-width:640px"><button data-v="dash">📊 แดชบอร์ด</button><button data-v="users">👥 ผู้ใช้งาน</button><button data-v="survey">⭐ แบบประเมิน</button><button data-v="arch">📦 คลังข้อมูล</button></div></div>
       <div id="admPanel" style="display:none"></div>
       <div id="execStats"></div>
     </div>
@@ -649,8 +649,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gs=(fn,...a)=>{
   if(!/^https:\/\/script\.google\.com\//.test(API_URL))return Promise.reject(new Error('ยังไม่ได้ตั้งค่า API_URL ใน index.html'));
-  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),fn==='api_analytics'?60000:25000);
-  const req=(fn==='api_submitComplaint'||fn==='api_login'||fn==='api_analytics'||fn==='api_changePassword'||fn==='api_rate'||fn==='api_setSurvey'||fn==='api_setSurveyText'||fn==='api_users'||fn==='api_userSave'||fn==='api_userDelete')
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),/^api_(analytics|closeMonth|newMonth)$/.test(fn)?60000:25000);
+  const req=(fn==='api_submitComplaint'||fn==='api_login'||fn==='api_analytics'||fn==='api_changePassword'||fn==='api_rate'||fn==='api_setSurvey'||fn==='api_setSurveyText'||fn==='api_users'||fn==='api_userSave'||fn==='api_userDelete'||fn==='api_archiveInfo'||fn==='api_closeMonth'||fn==='api_newMonth')
     ?fetch(API_URL,{method:'POST',body:JSON.stringify({fn,args:a}),signal:ctl.signal})
     :fetch(API_URL+'?fn='+fn+'&args='+encodeURIComponent(JSON.stringify(a)),{signal:ctl.signal});
   return req.then(r=>r.json()).then(j=>{clearTimeout(tm);if(!j.ok)throw new Error(j.error||'API error');return j.data})
@@ -995,7 +995,27 @@ function setMode(m){EXMODE=m;$('#ovlTitle').textContent=m==='admin'?'⚙️ ส�
 function openExec(m){$('#execOvl').style.display='flex';setMode(m||'exec');(EXU?$('#execClose'):$('#execUser')).focus()}
 function showView(v){AV=v;$('#admNav').style.display=EXA?'':'none';$$('#admNav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('#execStats').style.display=v==='dash'?'':'none';$('#admPanel').style.display=v==='dash'?'none':'';
-  if(v==='dash'){if(!DS)loadDash()}else if(v==='survey'){$('#admPanel').innerHTML=svCard({survey:S.svRaw||S.survey});bindSv()}else renderUsers()}
+  if(v==='dash'){if(!DS)loadDash()}else if(v==='arch')renderArch();else if(v==='survey'){$('#admPanel').innerHTML=svCard({survey:S.svRaw||S.survey});bindSv()}else renderUsers()}
+let ARCH=null,ABUSY=false,ANOTE='';
+async function renderArch(reload){const P=$('#admPanel');if(!ARCH||reload){P.innerHTML='<div class="card empty">กำลังโหลดข้อมูลคลัง…</div>';try{ARCH=await gs('api_archiveInfo',EXU,EXP)}catch(e){P.innerHTML='<div class="card empty">'+esc(e.message)+'</div>';return}}
+  if(AV!=='arch')return;const a=ARCH;
+  const ms=a.months.map(m=>`<div class="arow"><div><b>${esc(m.label)}</b> <span class="mut">${m.tabs} แท็บ</span>${m.ym===a.now?' <span class="vtag" style="margin:0">เดือนปัจจุบัน</span>':''}</div>
+    ${m.canClose?`<button class="btn sec" data-close="${m.ym}" ${ABUSY?'disabled':''}>📦 ปิดเดือน</button>`:'<span class="mut" style="font-size:12.5px">ปิดได้เมื่อสิ้นเดือน</span>'}</div>`).join('');
+  const ar=a.archives.length?a.archives.map(x=>`<div class="arow"><div><b>${esc(x.label)}</b> <span class="mut">${x.tabs} แท็บ · ปิดเมื่อ ${esc(x.at)}</span></div><a class="btn sec" href="${esc(x.url)}" target="_blank" rel="noopener">เปิดไฟล์คลัง ↗</a></div>`).join(''):'<div class="empty">ยังไม่มีเดือนที่ปิด</div>';
+  P.innerHTML=(ANOTE?`<div class="card" style="background:#ecfdf5;border-color:#86efac;color:#166534;font-weight:600">${esc(ANOTE)}</div>`:'')+`<div class="card"><h4 style="margin:0 0 4px">📅 เดือนถัดไป: ${esc(a.nextLabel)}</h4>
+     <div class="mut" style="font-size:13px;margin-bottom:8px">มีแท็บแล้ว ${a.nextHas}/${a.nextTotal} วัน · สร้างจากแท็บ "แม่แบบ" ${a.template?'(มีแล้ว แก้หน้าตาได้ในชีต)':'(ยังไม่มี ระบบจะสร้างจากแท็บวันล่าสุดแล้วล้างข้อมูลรถให้)'}</div>
+     <button class="btn" id="mkNext" ${a.nextHas>=a.nextTotal||ABUSY?'disabled':''}>➕ สร้างแท็บ ${esc(a.nextLabel)} ทั้งเดือน</button></div>
+   <div class="card"><h4 style="margin:0 0 4px">🗂 เดือนที่อยู่ในไฟล์หลัก</h4><div class="mut" style="font-size:13px;margin-bottom:6px">กด "ปิดเดือน" แทนการลบแท็บเอง: ระบบสรุปข้อมูลเก็บไว้ให้แดชบอร์ด → คัดลอกแท็บไปไฟล์คลังใน Google Drive → ลบแท็บออกจากไฟล์หลัก</div>${ms}</div>
+   <div class="card"><h4 style="margin:0 0 4px">📚 คลังเดือนที่ปิดแล้ว</h4><div class="mut" style="font-size:13px;margin-bottom:6px">ดูสถิติย้อนหลังได้ที่แดชบอร์ด (เลือกเดือนด้วยปุ่ม ‹ ›)</div>${ar}</div>`;
+  if($('#mkNext'))$('#mkNext').onclick=()=>runLoop('api_newMonth',a.next,r=>r.left?`กำลังสร้างแท็บ… เหลือ ${r.left} วัน`:null,r=>'สร้างแท็บ '+r.label+' แล้ว ✓');
+  $$('#admPanel [data-close]').forEach(b=>b.onclick=()=>{const m=a.months.find(x=>x.ym===b.dataset.close);
+    if(!confirm(`ปิดเดือน ${m.label}?\n\n• สรุปข้อมูล ${m.tabs} วันเก็บไว้ให้แดชบอร์ด\n• คัดลอกแท็บไปไฟล์ "ทะเบียนรถ – คลัง ${m.label}"\n• ลบ ${m.tabs} แท็บออกจากไฟล์หลัก`))return;
+    runLoop('api_closeMonth',m.ym,r=>r.stage==='done'?null:r.stage==='busy'?r.msg:`${{sum:'สรุปข้อมูล',copy:'คัดลอกไปไฟล์คลัง',del:'ลบแท็บ'}[r.stage]} ${r.done}/${r.total} วัน…`,r=>`ปิดเดือน ${m.label} แล้ว ✓ ย้าย ${r.tabs} แท็บไปไฟล์คลัง`)});
+}
+async function runLoop(fn,arg,prog,fin){ABUSY=true;ANOTE='';renderArch();let r;
+  try{for(let i=0;i<40;i++){r=await gs(fn,EXU,EXP,arg);const m=prog(r);if(!m)break;execMsg(m,1);if(r.stage==='busy')await new Promise(z=>setTimeout(z,4000))}
+    ANOTE=fin(r);execMsg('')}catch(e){ANOTE='';execMsg((e.message||'ผิดพลาด')+' — กดอีกครั้งเพื่อทำต่อจากเดิม')}
+  ABUSY=false;DS=null;renderArch(true)}
 async function renderUsers(reload){const P=$('#admPanel');if(!USERS||reload){P.innerHTML='<div class="card empty">กำลังโหลดรายชื่อผู้ใช้…</div>';try{USERS=await gs('api_users',EXU,EXP)}catch(e){P.innerHTML='<div class="card empty">'+esc(e.message)+'</div>';return}}
   if(AV!=='users')return;
   const rows=USERS.map(x=>`<tr><td><b>${esc(x.user)}</b></td><td>${esc(x.name||'')}</td><td><span class="${x.role==='ผู้ดูแลระบบ'?'tag':'vtag'}" style="margin:0">${esc(x.role)}</span></td><td style="color:var(--mut)">${esc(x.last||'—')}</td>
@@ -1080,7 +1100,7 @@ function renderStats(s){DS=s;const k=s.kpi,p=s.prev,days=(new Date(s.to)-new Dat
   <div class="dfl"><div class="seg">${[['w','สัปดาห์'],['m','เดือน'],['y','ปีงบฯ'],['c','กำหนดเอง']].map(x=>`<button data-m="${x[0]}" class="${DR.mode===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
    <button class="nv" id="dPrev" title="ช่วงก่อนหน้า">‹</button><span class="lab">${rangeLabel()}</span><button class="nv" id="dNext" title="ช่วงถัดไป">›</button>
    <span id="dCus" style="display:${DR.mode==='c'?'inline-flex':'none'};gap:4px;align-items:center"><input type="date" id="dF" value="${DR.from}"> – <input type="date" id="dT" value="${DR.to}"><button class="btn" id="dGo" style="padding:6px 12px">ดู</button></span>
-   <span class="sp"></span><button class="btn sec ex" id="dCsv" title="ดาวน์โหลด Excel (CSV)">⬇️<span> Excel (CSV)</span></button><button class="btn sec ex" id="dPdf" title="พิมพ์ / บันทึก PDF">🖨️<span> พิมพ์ / PDF</span></button></div>
+   <span class="sp"></span><button class="btn sec ex" id="dXlsx" title="ดาวน์โหลด Excel (.xlsx)">📗<span> Excel</span></button><button class="btn sec ex" id="dCsv" title="ดาวน์โหลด CSV">⬇️<span> CSV</span></button><button class="btn sec ex" id="dPdf" title="พิมพ์ / บันทึก PDF">🖨️<span> พิมพ์ / PDF</span></button></div>
   <div style="font-size:12.5px;color:var(--mut)">${th(s.from)} – ${th(s.to)} (${days} วัน) · เทียบกับ ${th(s.prevFrom)} – ${th(s.prevTo)}</div>
   <div class="kg">${card('🚐 เที่ยวรถ',k.trips,p.trips)}${card('👥 ผู้โดยสาร (คน)',k.pax,p.pax)}${card('🚗 จำนวนรถที่ใช้ (คัน)',k.vehicles,p.vehicles)}
    ${card('💸 สัดส่วนรถจ้าง',k.hiredPct,p.hiredPct,'%',1)}${card('❌ ยกเลิก',k.cancelPct,p.cancelPct,'%',1)}${card('📣 ร้องเรียน',k.complaints,p.complaints,'',1)}
@@ -1108,7 +1128,7 @@ function renderStats(s){DS=s;const k=s.kpi,p=s.prev,days=(new Date(s.to)-new Dat
   $('#dPrev').onclick=()=>dShift(-1);$('#dNext').onclick=()=>dShift(1);
   $('#dGo').onclick=()=>{const f=$('#dF').value,t=$('#dT').value;if(!f||!t||f>t)return execMsg('เลือกช่วงวันที่ให้ถูกต้อง');DR={mode:'c',from:f,to:t};loadDash()};
   $$('.vt tr.ck').forEach(r=>r.onclick=()=>{VSEL=VSEL===r.dataset.p?'':r.dataset.p;renderStats(DS)});
-  $('#dPdf').onclick=()=>window.print();$('#dCsv').onclick=csv;
+  $('#dPdf').onclick=()=>window.print();$('#dCsv').onclick=()=>csv('csv');$('#dXlsx').onclick=()=>csv('xlsx');
 
 }
 function bindSv(){
@@ -1144,8 +1164,8 @@ function rateCards(s){const R=s.rating;if(!R)return'';const T=R.trip,A=R.app;
    <div class="card"><h4>⭐ คะแนนรายคนขับ <small>ต่ำสุดขึ้นก่อน</small></h4>${tbl(T.driver,'คนขับ')}</div>
    <div class="card"><h4>📱 ความง่ายในการใช้แอป</h4>${avg(A,'คน')}${dist(A)}</div>
    <div class="card"><h4>📱 ตรงไหนที่ใช้ยาก</h4>${bar(A.bad,0,'linear-gradient(90deg,#ef4444,#f59e0b)')}<h4 style="margin-top:12px">📱 ส่วนที่ผู้ใช้ชอบ</h4>${bar(A.good,0,'linear-gradient(90deg,#2563eb,#06b6d4)')}</div>`}
-function csv(){const s=DS,L=[],q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},sec=(t,h,rows)=>{L.push('',q(t));L.push(h.map(q).join(','));rows.forEach(r=>L.push(r.map(q).join(',')))};
-  L.push(q('RSON-DEPARTURES รายงานผู้บริหาร'),q('ช่วง '+s.from+' ถึง '+s.to));
+function csv(fmt){const s=DS,L=[],B=new Set([0]),sec=(t,h,rows)=>{L.push([]);B.add(L.length);L.push([t]);B.add(L.length);L.push(h);rows.forEach(r=>L.push(r))};
+  L.push(['RSON-DEPARTURES รายงานผู้บริหาร'],['ช่วง '+s.from+' ถึง '+s.to]);
   sec('ตัวชี้วัด',['รายการ','ช่วงนี้','ช่วงก่อน'],[['เที่ยวรถ',s.kpi.trips,s.prev.trips],['ผู้โดยสาร',s.kpi.pax,s.prev.pax],['จำนวนรถที่ใช้',s.kpi.vehicles,s.prev.vehicles],['สัดส่วนรถจ้าง %',s.kpi.hiredPct,s.prev.hiredPct],['ยกเลิก %',s.kpi.cancelPct,s.prev.cancelPct],['ร้องเรียน',s.kpi.complaints,s.prev.complaints],['รถพร้อมกันสูงสุด/วัน',s.peakMax,''],['รถพร้อมกันเฉลี่ย/วัน',s.peakAvg,'']]);
   sec('รถแต่ละคัน',['ทะเบียน','ประเภทรถ','รถคณะฯ/รถจ้าง','เที่ยว','วันที่ใช้','ผู้โดยสาร','ปลายทาง'],s.vehicles.map(v=>[v.plate,(v.vtype||(v.hired?'รถตู้':'รถ'))+(v.hired?'จ้าง':'คณะ'),v.hired?'รถจ้าง':'รถคณะฯ',v.trips,v.days,v.pax,v.dest.map(d=>d[0]+'('+d[1]+')').join(' ')]));
   [['เส้นทาง',s.routes],['ปลายทาง',s.dest],['ประเภทงาน',s.type],['คนขับ (ขา)',s.drivers],['อาจารย์',s.ins],['วิชาเรียน (R.xxx)',s.rooms],['ร้องเรียนตามสถานะ',s.cStatus],['ร้องเรียนตามหมวด',s.cCat],['คำค้น',s.terms]].forEach(x=>sec(x[0],['รายการ','จำนวน'],x[1]));
@@ -1153,7 +1173,34 @@ function csv(){const s=DS,L=[],q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"
   if(s.rating){const R=s.rating;sec('ความพึงพอใจ',['หัวข้อ','คะแนนเฉลี่ย (เต็ม 5)','จำนวน'],[['เที่ยวรถ',R.trip.avg,R.trip.n],['ความง่ายในการใช้แอป',R.app.avg,R.app.n]]);
    sec('คะแนนรายคัน',['ทะเบียน','คะแนนเฉลี่ย','จำนวน'],R.trip.plate);sec('คะแนนรายคนขับ',['คนขับ','คะแนนเฉลี่ย','จำนวน'],R.trip.driver);
    sec('เรื่องที่ควรปรับปรุง (เที่ยวรถ)',['เรื่อง','จำนวน'],R.trip.tags);sec('แอป: ตรงไหนใช้ยาก',['เรื่อง','จำนวน'],R.app.bad);sec('แอป: ส่วนที่ชอบ',['เรื่อง','จำนวน'],R.app.good)}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='rson-report_'+s.from+'_'+s.to+'.csv';a.click()}
+  dlTable(L,fmt,'rson-report_'+s.from+'_'+s.to,B)}
+/* ส่งออกตาราง: CSV (UTF-8 BOM) หรือ Excel .xlsx จริง (สร้างในเครื่อง ไม่ใช้ไลบรารีภายนอก) */
+const cellSafe=v=>{v=v==null?'':String(v);return /^[=+\-@\t\r]/.test(v)?"'"+v:v};
+function dlTable(rows,fmt,name,bold){let blob;
+  if(fmt==='xlsx')blob=makeXlsx(rows,bold||new Set());
+  else blob=new Blob(['﻿'+rows.map(r=>r.map(v=>'"'+cellSafe(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.'+(fmt==='xlsx'?'xlsx':'csv');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function makeXlsx(rows,bold){const X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+  const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s},w=[];
+  const sd=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{w[ci]=Math.min(60,Math.max(w[ci]||8,String(v??'').length+2));const ref=col(ci)+(ri+1),st=bold.has(ri)?' s="1"':'';
+    return typeof v==='number'&&isFinite(v)?`<c r="${ref}"${st}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${X(cellSafe(v))}</t></is></c>`}).join('')}</row>`).join('');
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const F={'[Content_Types].xml':H+`<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`,
+   '_rels/.rels':H+`<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+   'xl/workbook.xml':H+`<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships"><sheets><sheet name="รายงาน" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+   'xl/_rels/workbook.xml.rels':H+`<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+   'xl/styles.xml':H+`<styleSheet xmlns="${NS}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="11"/><name val="Tahoma"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`};
+  F['xl/worksheets/sheet1.xml']=H+`<worksheet xmlns="${NS}spreadsheetml/2006/main">${w.length?`<cols>${w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')}</cols>`:''}<sheetData>${sd}</sheetData></worksheet>`;
+  return zipStore(F,CT+'sheet')}
+function zipStore(files,type){const enc=new TextEncoder(),T=zipStore.t||(zipStore.t=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})());
+  const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+  const u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>>24&255],parts=[],cd=[];let off=0;
+  for(const [n,s] of Object.entries(files)){const nb=enc.encode(n),d=enc.encode(s),c=crc(d);
+    const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0)]);
+    parts.push(lh,nb,d);cd.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+    off+=lh.length+nb.length+d.length}
+  const cdl=cd.reduce((a,b)=>a+b.length,0),n=Object.keys(files).length;
+  return new Blob([...parts,...cd,new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(n),...u16(n),...u32(cdl),...u32(off),...u16(0)])],{type})}
 let EXU='',EXP='',EXA=false;
 const execMsg=(t,ok)=>{$('#execMsg').textContent=t;$('#execMsg').style.color=ok?'var(--blu)':'var(--red)'};
 $('#execGo').onclick=async()=>{
