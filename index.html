@@ -495,7 +495,35 @@ body.dark .tg.go b,body.dark .tg.go span{color:#93c5fd}body.dark .tg.back b,body
 
 .hero .hk{color:#fff}.hcs{align-items:start}.hmore{border:0;border-radius:10px;padding:8px;font:inherit;font-size:14px;font-weight:600;background:rgba(255,255,255,.9);color:#1e3a8a;cursor:pointer}body.dark .hmore{background:#1e293b;color:#a5b4fc}
 .cda{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cdp{font-size:15px!important;font-weight:700;padding:5px 12px;border-radius:999px;line-height:1.2;white-space:nowrap}
-.cdp.u1{background:#fff;color:#1e3a8a}.cdp.u2{background:#fbbf24;color:#422006}.cdp.u3{background:#ef4444;color:#fff;animation:cdpz 1.2s infinite}@keyframes cdpz{50%{box-shadow:0 0 0 6px rgba(239,68,68,.35)}}</style>
+.cdp.u1{background:#fff;color:#1e3a8a}.cdp.u2{background:#fbbf24;color:#422006}.cdp.u3{background:#ef4444;color:#fff;animation:cdpz 1.2s infinite}@keyframes cdpz{50%{box-shadow:0 0 0 6px rgba(239,68,68,.35)}}#rs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 10px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.rsbox{pointer-events:auto;position:relative;width:100%;max-width:440px;background:var(--pan);color:var(--txt);border-radius:20px;padding:16px 16px 14px;box-shadow:0 -6px 28px rgba(15,23,42,.22);animation:rsup .25s ease-out}
+@keyframes rsup{from{transform:translateY(30px);opacity:0}}
+.rsx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;color:var(--mut);cursor:pointer;padding:4px 8px}
+.rst{font-size:12.5px;color:var(--mut)}.rsq{font-size:16.5px;font-weight:700;margin:3px 30px 6px 0}.rsi{font-size:13.5px;color:var(--mut);margin-bottom:6px}.rsi b{background:#1e3a8a;color:#fff;border-radius:6px;padding:1px 6px;font-size:12.5px}
+.rss{display:flex;justify-content:space-between;margin:4px 2px}.rss button{border:0;background:none;font-size:44px;line-height:1;color:#e2e8f0;cursor:pointer;padding:0 2px;transition:transform .1s}.rss button.on{color:#f59e0b}.rss button:active{transform:scale(1.2)}
+body.dark .rss button{color:#334155}body.dark .rss button.on{color:#f59e0b}
+.rss.sm{justify-content:center;gap:8px}.rss.sm button{font-size:30px}.rss.big{justify-content:center;font-size:40px;color:#f59e0b;letter-spacing:4px}
+.rsl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin:0 6px 6px}.rsn{font-size:12.5px;color:var(--mut);text-align:center;margin-top:6px}.rsn u{color:var(--time);cursor:pointer}
+.rsc{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 10px}.rsc button{font:inherit;font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;background:none;color:var(--txt);cursor:pointer}
+.rsc button.bad{border-color:#ef4444;background:#fef2f2;color:#b91c1c;font-weight:600}.rsc button.good{border-color:#2563eb;background:#eff6ff;color:#1d4ed8;font-weight:600}
+#rs textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:9px;font:inherit;font-size:14px;height:60px;background:var(--pan);color:var(--txt);resize:none}
+.rsb{width:100%;margin-top:10px;padding:12px}.rsok{text-align:center;padding:8px 0 4px}
+.cbt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.rb{color:#b45309!important;font-weight:600}.rb.done{font-size:13px;color:var(--mut)!important;font-weight:400}
+.rapp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.rapp span{display:block;font-size:13px;color:var(--mut)}
+.sv{display:flex;flex-direction:column;gap:10px;max-width:460px}.sv label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px}.sv label>span{display:flex;align-items:center;gap:10px}
+.sv input{appearance:none;-webkit-appearance:none;width:46px!important;height:26px!important;padding:0!important;border:0!important;border-radius:999px!important;background:#cbd5e1!important;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.sv input::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sv input:checked{background:#16a34a!important}.sv input:checked::after{left:23px}.sv input:disabled{opacity:.5;cursor:not-allowed}
+.svq{display:block;margin-top:10px;font-size:14px}.svq select{font:inherit;font-size:14px;padding:5px 8px;border:1.5px solid var(--line);border-radius:9px;background:var(--pan);color:var(--txt);margin:0 4px}
+.anav{margin:10px 0}.lmode{display:flex;background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px;max-width:360px}.lmode button{flex:1;border:0;background:none;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:var(--mut);cursor:pointer}.lmode button.on{background:var(--time);color:#fff;font-weight:600}
+.uact{white-space:nowrap;text-align:right}.uact button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--pan);color:var(--time);border-radius:8px;padding:4px 8px;margin-left:4px;cursor:pointer}.uact .del{color:var(--red)}
+.ufg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:10px}.svf select{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--pan);color:var(--txt)}
+@media(max-width:700px){.ufg{grid-template-columns:1fr}.ut thead{display:none}.ut tr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 4px;border-bottom:1px solid var(--line)}.ut td{border:0!important;padding:0!important}.ut td:nth-child(3){grid-row:1;grid-column:2;text-align:right}.ut td:nth-child(2),.ut td:nth-child(4){grid-column:1/-1;font-size:13.5px}.ut td:nth-child(4){font-size:12px}.ut td:nth-child(4)::before{content:'เข้าใช้ล่าสุด '}.uact{grid-column:1/-1;text-align:left!important;margin-top:6px}.uact button{margin:0 6px 0 0}}
+.svbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:6px;max-width:640px}.svh{font-weight:700;color:var(--time);margin:12px 0 6px}
+.svf{display:block;margin-bottom:8px}.svf span{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}.svf small{font-size:11.5px}
+.svf input,.svf textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--pan);color:var(--txt)}
+.rbig{font-size:34px;font-weight:800;color:var(--time)}.rbig small{font-size:14px;color:var(--mut);font-weight:400}
+</style>
 </head>
 <body>
 <header>
@@ -506,6 +534,7 @@ body.dark .tg.go b,body.dark .tg.go span{color:#93c5fd}body.dark .tg.back b,body
     <button class="ib3d" id="mode" aria-label="สลับโหมดสว่าง/มืด"></button>
     <button class="ib3d" id="qBtn" aria-label="ค้นหา"><svg viewBox="0 0 32 32" width="24" height="24"><defs><radialGradient id="gL" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".6" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0284c7"/></radialGradient><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#13238f"/></linearGradient><linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs><path d="M19.5 19.5l7.5 7.5" stroke="url(#gH)" stroke-width="5" stroke-linecap="round"/><circle cx="13" cy="13" r="10" fill="url(#gR)"/><circle cx="13" cy="13" r="7" fill="url(#gL)"/><ellipse cx="10.5" cy="10" rx="2.6" ry="1.6" fill="#fff" opacity=".85" transform="rotate(-35 10.5 10)"/></svg></button>
     <button class="ib3d wide exec-desktop" id="execBtn"><svg viewBox="0 0 32 32" width="24" height="24"><defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#13238f"/></linearGradient><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#e8560d"/></linearGradient><linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect x="3" y="27" width="26" height="3" rx="1.5" fill="#cbd5e1"/><rect x="4" y="15" width="6.5" height="11" rx="2" fill="url(#d1)"/><rect x="12.75" y="6" width="6.5" height="20" rx="2" fill="url(#d2)"/><rect x="21.5" y="11" width="6.5" height="15" rx="2" fill="url(#d3)"/><rect x="5" y="16" width="2" height="8" rx="1" fill="#fff" opacity=".45"/><rect x="13.75" y="7" width="2" height="17" rx="1" fill="#fff" opacity=".45"/><rect x="22.5" y="12" width="2" height="12" rx="1" fill="#fff" opacity=".45"/></svg><span>สำหรับผู้บริหาร</span></button>
+    <button class="ib3d wide exec-desktop" id="admBtn"><svg viewBox="0 0 32 32" width="24" height="24"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#334155"/></linearGradient></defs><path fill="url(#g1)" d="M13.6 3h4.8l.7 3.4c.9.3 1.7.8 2.5 1.4l3.3-1.1 2.4 4.2-2.6 2.3c.1.9.1 1.8 0 2.7l2.6 2.3-2.4 4.2-3.3-1.1c-.8.6-1.6 1.1-2.5 1.4l-.7 3.4h-4.8l-.7-3.4c-.9-.3-1.7-.8-2.5-1.4l-3.3 1.1-2.4-4.2 2.6-2.3c-.1-.9-.1-1.8 0-2.7L4.7 10.9l2.4-4.2 3.3 1.1c.8-.6 1.6-1.1 2.5-1.4z"/><circle cx="16" cy="15" r="4.2" fill="#fff"/><circle cx="16" cy="15" r="2.2" fill="#f97316"/></svg><span>ผู้ดูแลระบบ</span></button>
     <button class="ib3d exec-mobile" id="execBtnM" aria-label="สำหรับผู้บริหาร"><svg viewBox="0 0 32 32" width="24" height="24"><defs><linearGradient id="e1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#13238f"/></linearGradient><linearGradient id="e2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#e8560d"/></linearGradient><linearGradient id="e3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect x="3" y="27" width="26" height="3" rx="1.5" fill="#cbd5e1"/><rect x="4" y="15" width="6.5" height="11" rx="2" fill="url(#e1)"/><rect x="12.75" y="6" width="6.5" height="20" rx="2" fill="url(#e2)"/><rect x="21.5" y="11" width="6.5" height="15" rx="2" fill="url(#e3)"/><rect x="5" y="16" width="2" height="8" rx="1" fill="#fff" opacity=".45"/><rect x="13.75" y="7" width="2" height="17" rx="1" fill="#fff" opacity=".45"/><rect x="22.5" y="12" width="2" height="12" rx="1" fill="#fff" opacity=".45"/></svg></button>
     <span style="display:none"><span id="dot"></span><span id="live"></span></span>
   </div>
@@ -573,13 +602,14 @@ body.dark .tg.go b,body.dark .tg.go span{color:#93c5fd}body.dark .tg.back b,body
     <a class="btn" href="tel:022010628" style="display:inline-block;margin-top:16px;font-size:22px;padding:12px 26px;text-decoration:none">📞 0-2201-0628</a>
     <div style="font-size:13px;color:var(--mut);margin-top:8px">แตะเพื่อโทรออก</div>
   </div>
+  <div class="card rapp" id="rateAppCard" style="display:none"><div><b>ใช้งานแอปนี้ง่ายไหม?</b><span>ช่วยให้คะแนน เพื่อนำไปปรับปรุงแอป</span></div><button class="btn" onclick="askApp(true)">☆ ให้คะแนนแอป</button></div>
 </section>
 <div class="ovl" id="execOvl" style="display:none">
   <div class="ovlbox">
-    <div class="ovlh"><b>📊 สำหรับผู้บริหาร</b><button class="ib" id="execClose" aria-label="ปิด">✕</button></div>
+    <div class="ovlh"><b id="ovlTitle">📊 สำหรับผู้บริหาร</b><button class="ib" id="execClose" aria-label="ปิด">✕</button></div>
     <div id="execBody">
       <div class="card">
-        <div id="execLogin"><div style="font-size:14px;color:var(--mut);margin-bottom:8px">เข้าสู่ระบบเพื่อดูสถิติการใช้งาน</div>
+        <div id="execLogin"><div class="lmode"><button data-m="exec" class="on">📊 ผู้บริหาร</button><button data-m="admin">⚙️ ผู้ดูแลระบบ</button></div><div id="loginHint" style="font-size:14px;color:var(--mut);margin-bottom:8px">เข้าสู่ระบบเพื่อดูสถิติการใช้งาน</div>
         <input type="text" id="execUser" placeholder="ชื่อผู้ใช้" class="w" autocomplete="username" style="margin-bottom:8px">
         <div class="row"><input type="password" id="execPin" placeholder="รหัสผ่าน" style="flex:1" autocomplete="current-password"><button class="btn" id="execGo">เข้าสู่ระบบ</button></div></div>
         <div id="execMe" style="display:none;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span id="execName"></span>
@@ -591,6 +621,8 @@ body.dark .tg.go b,body.dark .tg.go span{color:#93c5fd}body.dark .tg.back b,body
           <button class="btn" id="cpGo">บันทึกรหัสใหม่</button></div>
         <div id="execMsg" style="font-size:13px;color:var(--red);margin-top:6px"></div>
       </div>
+      <div id="admNav" class="anav" style="display:none"><div class="lmode" style="max-width:520px"><button data-v="dash">📊 แดชบอร์ด</button><button data-v="users">👥 ผู้ใช้งาน</button><button data-v="survey">⭐ แบบประเมิน</button></div></div>
+      <div id="admPanel" style="display:none"></div>
       <div id="execStats"></div>
     </div>
   </div>
@@ -618,7 +650,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const gs=(fn,...a)=>{
   if(!/^https:\/\/script\.google\.com\//.test(API_URL))return Promise.reject(new Error('ยังไม่ได้ตั้งค่า API_URL ใน index.html'));
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),fn==='api_analytics'?60000:25000);
-  const req=(fn==='api_submitComplaint'||fn==='api_login'||fn==='api_analytics'||fn==='api_changePassword')
+  const req=(fn==='api_submitComplaint'||fn==='api_login'||fn==='api_analytics'||fn==='api_changePassword'||fn==='api_rate'||fn==='api_setSurvey'||fn==='api_setSurveyText'||fn==='api_users'||fn==='api_userSave'||fn==='api_userDelete')
     ?fetch(API_URL,{method:'POST',body:JSON.stringify({fn,args:a}),signal:ctl.signal})
     :fetch(API_URL+'?fn='+fn+'&args='+encodeURIComponent(JSON.stringify(a)),{signal:ctl.signal});
   return req.then(r=>r.json()).then(j=>{clearTimeout(tm);if(!j.ok)throw new Error(j.error||'API error');return j.data})
@@ -665,7 +697,7 @@ function fromCache(f,t){const out=[];for(let d=f;d<=t;d=addDays(d,1)){if(!S.dc[d
 function saveLocal(){try{localStorage.setItem('busCache',JSON.stringify({today:S.today,dates:S.dates,drivers:Object.values(S.drivers),vtypes:S.vt||{},dc:Object.fromEntries(Object.entries(S.dc).filter(([d])=>d>=addDays(S.today,-1)&&d<=addDays(S.today,2)))}))}catch(e){}}
 async function loadRange(pre){
   const r=pre||await gs('api_getDays',S.from,S.to);
-  r.days.forEach(d=>S.dc[d.date]=d.trips);saveLocal();
+  r.days.forEach(d=>S.dc[d.date]=d.trips);saveLocal();if(r.survey)setSurvey(r.survey);
   const flat=[];r.days.forEach(d=>d.trips.forEach(t=>flat.push(t)));
   const h=JSON.stringify(flat);
   const nm={},ch=[];flat.forEach(t=>{const k=tkey(t),{id,...rest}=t,j=JSON.stringify(rest);nm[k]=j;if(S.prevMap&&S.prevMap[k]!==j)ch.push(k)});
@@ -799,7 +831,7 @@ function heroRow(g){
   const rooms=[...new Set(g.items.flatMap(roomsOf))].join(', ');
   const rem=[...new Set(g.items.map(x=>x.cancelled?'':(/^\d+$/.test(x.remark)?'หมายเหตุ '+x.remark:x.remark)).concat(g.items.map(x=>x.note)).filter(Boolean))];
   const other=g.k==='go'?(oneWay(t)?'':t.back):t.go;
-  return `<div class="hrw ${g.k} ${open?'open':''}" data-key="${esc(key)}" onclick="toggleHero(this)">
+  return `<div class="hrw ${g.k} ${open?'open':''}" data-key="${esc(key)}" data-tid="${esc(t.id)}" onclick="toggleHero(this)">
     <div class="hrw1"><span class="kt ${g.k}">${KT[g.k][0]} ${KT[g.k][1]}</span>${l.p?`<span class="hp">${esc(l.p)}</span><span class="hvl">${vlab(l.p,l.h)}</span>`:'<span class="hp wait">รอจัดรถ</span>'}<span class="harr"><i>ดูเพิ่ม ▾</i><u>ซ่อน ▴</u></span></div>
     <div class="hrt"><span class="horg">${esc(l.o)}</span> <span class="harw">→</span> <b>${esc(l.d)}</b></div>
     <div class="hrw2">${who}</div>
@@ -811,7 +843,7 @@ function heroRow(g){
     </div></div>`;
 }
 const HMAX=4;S.heroMore=S.heroMore||new Set();function heroMore(tm){S.heroMore.has(tm)?S.heroMore.delete(tm):S.heroMore.add(tm);renderHero(filtered())}
-function toggleHero(el){const k=el.dataset.key,o=el.classList.toggle('open');o?S.heroOpen.add(k):S.heroOpen.delete(k)}
+function toggleHero(el){const k=el.dataset.key,o=el.classList.toggle('open');if(o)markSeen(el.dataset.tid);o?S.heroOpen.add(k):S.heroOpen.delete(k)}
 function renderHero(L){
   const h=$('#hero');
   if(S.q||S.from!==S.to||!L.length){h.innerHTML='';return}
@@ -832,7 +864,7 @@ function tripCard(g){
   const chg=g.items.filter(x=>x.changedAt&&Date.now()-x.changedAt<48*3600e3).map(prevTxt).filter(Boolean);
   const tms=x=>[...new Set(g.items.map(i=>x==='go'?i.go:i.back).filter(Boolean))].sort();
   const lg=['go','back'].filter(x=>x==='go'||(!t.cancelled&&!oneWay(t))).map(x=>{const q=leg(t,x);return `<div class="lg ${x} ${x===k?'cur':''}"><span class="kt ${x}">${KT[x][0]} ${KT[x][2]}</span><b class="lt">${tms(x).length>1?tms(x).join(' / '):(q.tm||'-')}</b><span class="lv">${x==='back'&&q.same&&q.p?'<em>รถคันเดิม คนขับเดิม</em>':`${x===k?'':(q.p?plateHtml(q.p,q.h):'<span class="mut">รอจัดรถ</span>')} ${q.dr?'คนขับ '+esc(q.dr)+' '+telBtn(q.dr):''}`}</span></div>`}).join('');
-  return `<div class="cd ${k} st-${st[1]} ${star?'chg':''}">
+  return `<div class="cd ${k} st-${st[1]} ${star?'chg':''}" onclick="markSeen('${t.id}')">
    <div class="ch"><span class="kt ${k} big">${KT[k][0]} ${st[0]==='รอกลับ'?'รอกลับ':KT[k][1]} ${g.tm} น.</span>${star?'<i class="star" title="มีการเปลี่ยนแปลง">★</i>':''}<span class="pill ${st[1]}">${st[0]}</span></div>
    <div class="ch">${plateBig(l,t)}</div>
    <div class="rtc"><span class="o">${esc(l.o)}</span><span class="ar">→</span><span class="d">${esc(l.d)}</span></div>
@@ -844,7 +876,7 @@ function tripCard(g){
      ${chg.length&&!star?`<span class="k">แก้ไข</span><span class="v mut">${esc(chg.join(' · '))}</span>`:''}
    </div>
    <div class="lgs">${lg}</div>
-   <button class="link" onclick="complain('${t.id}')">📣 ร้องเรียนเที่ยวนี้</button>
+   <div class="cbt"><button class="link" onclick="complain('${t.id}')">📣 ร้องเรียนเที่ยวนี้</button>${rateBtn(t,k)}</div>
   </div>`;
 }
 function slots(ev){const slot={};ev.forEach(e=>{const key=e.tm+'|'+(e.k==='go'?0:1);(slot[key]=slot[key]||[]).push(e)});
@@ -956,9 +988,39 @@ function applyMode(d){document.body.classList.toggle('dark',d);$('#mode').innerH
 try{applyMode(localStorage.getItem('busMode')==='dark')}catch(e){applyMode(false)}
 $('#mode').onclick=()=>{const d=!document.body.classList.contains('dark');applyMode(d);try{localStorage.setItem('busMode',d?'dark':'light')}catch(e){}};
 /* ================= ผู้บริหาร ================= */
-function openExec(){$('#execOvl').style.display='flex';(EXU?$('#execClose'):$('#execUser')).focus()}
+let EXMODE='exec',AV='dash',USERS=null,UEDIT=null;
+function setMode(m){EXMODE=m;$('#ovlTitle').textContent=m==='admin'?'⚙️ สำหรับผู้ดูแลระบบ':'📊 สำหรับผู้บริหาร';
+  $$('#execLogin .lmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#loginHint').textContent=m==='admin'?'เข้าสู่ระบบผู้ดูแลระบบ เพื่อจัดการผู้ใช้และแบบประเมิน':'เข้าสู่ระบบเพื่อดูสถิติการใช้งาน';
+  if(EXU&&EXA)showView(m==='admin'?(AV==='dash'?'users':AV):'dash')}
+function openExec(m){$('#execOvl').style.display='flex';setMode(m||'exec');(EXU?$('#execClose'):$('#execUser')).focus()}
+function showView(v){AV=v;$('#admNav').style.display=EXA?'':'none';$$('#admNav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('#execStats').style.display=v==='dash'?'':'none';$('#admPanel').style.display=v==='dash'?'none':'';
+  if(v==='dash'){if(!DS)loadDash()}else if(v==='survey'){$('#admPanel').innerHTML=svCard({survey:S.svRaw||S.survey});bindSv()}else renderUsers()}
+async function renderUsers(reload){const P=$('#admPanel');if(!USERS||reload){P.innerHTML='<div class="card empty">กำลังโหลดรายชื่อผู้ใช้…</div>';try{USERS=await gs('api_users',EXU,EXP)}catch(e){P.innerHTML='<div class="card empty">'+esc(e.message)+'</div>';return}}
+  if(AV!=='users')return;
+  const rows=USERS.map(x=>`<tr><td><b>${esc(x.user)}</b></td><td>${esc(x.name||'')}</td><td><span class="${x.role==='ผู้ดูแลระบบ'?'tag':'vtag'}" style="margin:0">${esc(x.role)}</span></td><td style="color:var(--mut)">${esc(x.last||'—')}</td>
+    <td class="uact"><button data-a="edit" data-u="${esc(x.user)}">✏️ แก้ไข</button><button data-a="pw" data-u="${esc(x.user)}">🔑 ตั้งรหัสใหม่</button>${x.user.toLowerCase()!==EXU.toLowerCase()?`<button class="del" data-a="del" data-u="${esc(x.user)}">🗑 ลบ</button>`:''}</td></tr>`).join('');
+  const e=UEDIT,f=e?`<div class="card" id="uForm" style="max-width:620px"><b style="color:var(--time)">${e.orig?'✏️ แก้ไขผู้ใช้: '+esc(e.orig):'＋ เพิ่มผู้ใช้ใหม่'}</b>
+    <div class="ufg"><label class="svf"><span>ชื่อผู้ใช้ (ใช้เข้าระบบ)</span><input id="uUser" value="${esc(e.user||'')}" autocomplete="off"></label><label class="svf"><span>ชื่อที่แสดง</span><input id="uName" value="${esc(e.name||'')}"></label>
+    <label class="svf"><span>สิทธิ์</span><select id="uRole"><option ${e.role!=='ผู้ดูแลระบบ'?'selected':''}>ผู้บริหาร</option><option ${e.role==='ผู้ดูแลระบบ'?'selected':''}>ผู้ดูแลระบบ</option></select></label>
+    <label class="svf"><span>${e.orig?'รหัสผ่านใหม่ (เว้นว่าง = ไม่เปลี่ยน)':'รหัสผ่าน (อย่างน้อย 6 ตัว)'}</span><input id="uPass" type="password" autocomplete="new-password"></label></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px"><button class="btn sec" id="uCancel">ยกเลิก</button><button class="btn" id="uSave">บันทึก</button></div></div>`:'';
+  $('#admPanel').innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap"><b style="font-size:16px;color:var(--time)">ผู้ใช้งานระบบ (${USERS.length})</b><button class="btn" id="uAdd">＋ เพิ่มผู้ใช้</button></div>
+    <div style="overflow-x:auto"><table class="vt ut"><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อที่แสดง</th><th>สิทธิ์</th><th>เข้าใช้ล่าสุด</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div style="font-size:12.5px;color:var(--mut);margin-top:8px">ผู้บริหาร = ดูแดชบอร์ด · ผู้ดูแลระบบ = จัดการผู้ใช้ ตั้งค่าแบบประเมิน และดูแดชบอร์ด · รหัสผ่านเก็บแบบเข้ารหัส ผู้ดูแลก็ดูรหัสเดิมไม่ได้ ตั้งใหม่ได้อย่างเดียว</div></div>${f}`;
+  $('#uAdd').onclick=()=>{UEDIT={};renderUsers()};
+  $$('#admPanel .uact button').forEach(b=>b.onclick=async()=>{const x=USERS.find(y=>y.user===b.dataset.u);
+    if(b.dataset.a==='del'){if(!confirm('ลบผู้ใช้ '+x.user+' ?'))return;try{USERS=await gs('api_userDelete',EXU,EXP,x.user);UEDIT=null;renderUsers();execMsg('ลบแล้ว ✓',1)}catch(e){execMsg(e.message)}return}
+    UEDIT={orig:x.user,user:x.user,name:x.name,role:x.role};renderUsers();if(b.dataset.a==='pw')setTimeout(()=>$('#uPass').focus(),50);$('#uForm').scrollIntoView({behavior:'smooth',block:'center'})});
+  if($('#uCancel'))$('#uCancel').onclick=()=>{UEDIT=null;renderUsers()};
+  if($('#uSave'))$('#uSave').onclick=async()=>{const o={orig:UEDIT.orig||'',user:$('#uUser').value.trim(),name:$('#uName').value.trim(),role:$('#uRole').value,pass:$('#uPass').value};
+    $('#uSave').disabled=true;try{USERS=await gs('api_userSave',EXU,EXP,o);
+      if(o.orig&&o.orig.toLowerCase()===EXU.toLowerCase()){if(o.pass)EXP=o.pass;EXU=o.user}
+      UEDIT=null;renderUsers();execMsg('บันทึกแล้ว ✓',1);setTimeout(()=>execMsg(''),2500)}catch(e){execMsg(e.message);$('#uSave').disabled=false}};
+}
 document.body.appendChild($('#execOvl')); // ให้พิมพ์ได้ (ต้องเป็นลูกของ body)
-$('#execBtn').onclick=openExec;$('#execBtnM').onclick=openExec;
+$('#execBtn').onclick=()=>openExec('exec');$('#execBtnM').onclick=()=>openExec('exec');$('#admBtn').onclick=()=>openExec('admin');
+$$('#execLogin .lmode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));$$('#admNav button').forEach(b=>b.onclick=()=>{if(b.dataset.v!=='dash')EXMODE='admin';showView(b.dataset.v)});
 $('#execClose').onclick=()=>$('#execOvl').style.display='none';
 $('#execOvl').onclick=e=>{if(e.target.id==='execOvl')$('#execOvl').style.display='none'};
 function bar(rows,max,col){max=max||Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(r=>{const p=Math.round(r[1]/max*100);
@@ -1039,6 +1101,7 @@ function renderStats(s){DS=s;const k=s.kpi,p=s.prev,days=(new Date(s.to)-new Dat
    <div class="card"><h4>📣 ร้องเรียนตามสถานะ</h4>${donut(s.cStatus.filter(x=>x[1]),'เรื่อง')}</div>
    <div class="card"><h4>📣 ร้องเรียนตามหมวด</h4>${bar(s.cCat,0,'linear-gradient(90deg,#ef4444,#f59e0b)')}</div>
    <div class="card"><h4>🔎 คำค้นยอดนิยม <small>ค้น ${s.searches} ครั้ง</small></h4>${bar(s.terms)}</div>
+   ${rateCards(s)}
   </div>
   <div style="font-size:12px;color:var(--mut);margin-top:10px">ทะเบียนรถที่พิมพ์ต่างกัน (เช่น 1นข5057 / 1นข-5057) รวมเป็นคันเดียวแล้ว · คำนวณล่าสุด ${esc(s.updated)} น.</div>`;
   $$('.dfl .seg button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='c'){DR.mode='c';renderStats(DS);return}dSetRange(m);loadDash()});
@@ -1046,25 +1109,63 @@ function renderStats(s){DS=s;const k=s.kpi,p=s.prev,days=(new Date(s.to)-new Dat
   $('#dGo').onclick=()=>{const f=$('#dF').value,t=$('#dT').value;if(!f||!t||f>t)return execMsg('เลือกช่วงวันที่ให้ถูกต้อง');DR={mode:'c',from:f,to:t};loadDash()};
   $$('.vt tr.ck').forEach(r=>r.onclick=()=>{VSEL=VSEL===r.dataset.p?'':r.dataset.p;renderStats(DS)});
   $('#dPdf').onclick=()=>window.print();$('#dCsv').onclick=csv;
+
 }
+function bindSv(){
+  if($('#svEvery'))$('#svEvery').onchange=e=>svPut('api_setSurvey','tripEvery',+e.target.value);
+  if($('#svEdit'))$('#svEdit').onclick=()=>{SVE=!SVE;showView('survey')};
+  const svPut=async(fn,...a)=>{try{const o=await gs(fn,EXU,EXP,...a);S.svRaw=o;setSurvey(o);SVE=false;showView('survey');execMsg('บันทึกแล้ว ✓',1);setTimeout(()=>execMsg(''),2500)}catch(e){execMsg(e.message||'บันทึกไม่สำเร็จ')}};
+  if($('#svRound'))$('#svRound').onclick=()=>{if(confirm('เริ่มรอบประเมินแอปใหม่? ผู้ใช้ที่เคยประเมินแล้วจะถูกถามอีกครั้ง'))svPut('api_setSurvey','appRound',true)};
+  if($('#svSave'))$('#svSave').onclick=()=>{const t={};$$('.svbox [data-t]').forEach(x=>t[x.dataset.t]=x.tagName==='TEXTAREA'?x.value.split('\n').map(s=>s.trim()).filter(Boolean):x.value.trim());svPut('api_setSurveyText',t)};
+  if($('#svReset'))$('#svReset').onclick=()=>{if(confirm('คืนข้อความทั้งหมดเป็นค่าเริ่มต้น?'))svPut('api_setSurveyText',{})};
+  $$('.sv input').forEach(x=>x.onchange=async()=>{x.disabled=true;try{const o=await gs('api_setSurvey',EXU,EXP,x.dataset.k,x.checked);S.svRaw=o;setSurvey(o);showView('survey')}catch(e){x.checked=!x.checked;execMsg(e.message||'บันทึกไม่สำเร็จ')}x.disabled=false});
+}
+function svCard(s){const v=s.survey;if(!v)return'';const on=k=>v[k]?'checked':'',dis=EXA?'':'disabled';
+  return `<div class="card noprint" style="margin:10px 0"><h4 style="margin:0 0 8px">⚙️ ตั้งค่าแบบประเมิน <small style="font-weight:400;color:var(--mut)">${EXA?'':'(เฉพาะบัญชี admin ปรับได้)'}</small></h4>
+   <div class="sv"><label>ประเมินเที่ยวรถ <span>${v.trip?'<b style="color:#16a34a">เปิด</b>':'<b style="color:var(--red)">ปิด</b>'} <input type="checkbox" role="switch" data-k="trip" ${on('trip')} ${dis}></span></label>
+   <label>ประเมินความง่ายในการใช้แอป <span>${v.app?'<b style="color:#16a34a">เปิด</b>':'<b style="color:var(--red)">ปิด</b>'} <input type="checkbox" role="switch" data-k="app" ${on('app')} ${dis}></span></label></div>
+   ${v.at?`<div style="font-size:12px;color:var(--mut);margin-top:6px">ปรับล่าสุด: ${esc(v.by)} · ${esc(v.at)} น. · ผู้ใช้เห็นการเปลี่ยนแปลงภายใน 1 นาที</div>`:''}
+   <label class="svq">ถามเรื่องเที่ยวรถอัตโนมัติไม่เกิน <select id="svEvery" ${dis}>${[1,3,7,14,30].map(n=>`<option value="${n}" ${(v.tripEvery||7)===n?'selected':''}>${n===1?'วันละครั้ง':n===7?'สัปดาห์ละครั้ง':n===30?'เดือนละครั้ง':'ทุก '+n+' วัน'}</option>`).join('')}</select> ต่อเครื่อง</label>
+   <div style="font-size:12.5px;color:var(--mut);margin-top:6px">ปุ่ม "ให้คะแนนเที่ยวนี้" ในการ์ดกดเองได้ทุกเที่ยว · 1 เครื่องประเมินแต่ละเที่ยวได้ครั้งเดียว · ความง่ายใช้แอปประเมินได้ครั้งเดียวต่อรอบ (ตอนนี้รอบที่ ${v.appRound||1})</div>
+   ${EXA?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sec" id="svEdit">✏️ แก้ไขข้อความ</button><button class="btn sec" id="svRound">🔄 เริ่มรอบประเมินแอปใหม่</button></div>${SVE?svForm(v.txt||SVT):''}`:''}</div>`}
+let SVE=false;
+function svForm(t){const f=(k,l)=>`<label class="svf"><span>${l}</span><input data-t="${k}" maxlength="120" value="${esc(t[k]||'')}"></label>`,a=(k,l)=>`<label class="svf"><span>${l} <small>(1 บรรทัด = 1 ตัวเลือก ไม่เกิน 10)</small></span><textarea data-t="${k}" rows="${Math.max(3,(t[k]||[]).length)}">${esc((t[k]||[]).join('\n'))}</textarea></label>`;
+  return `<div class="svbox"><div class="svh">ประเมินเที่ยวรถ</div>${f('tripQ','คำถาม')}${f('tripLowQ','ถามเมื่อให้ 1–3 ดาว')}${a('tripTags','ตัวเลือกเหตุผล')}
+   <div class="svh">ความง่ายในการใช้แอป</div>${f('appQ','คำถาม')}${f('appLowQ','ถามเมื่อให้ 1–3 ดาว')}${a('appBad','ตัวเลือก (ใช้ยาก)')}${f('appHighQ','ถามเมื่อให้ 4–5 ดาว')}${a('appGood','ตัวเลือก (ชอบ)')}
+   <div class="svh">หลังส่ง</div>${f('thanks','ข้อความขอบคุณ')}${f('thanksSub','ข้อความรอง')}
+   <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><button class="btn sec" id="svReset">คืนค่าเดิม</button><button class="btn" id="svSave">บันทึก</button></div></div>`}
+function rateCards(s){const R=s.rating;if(!R)return'';const T=R.trip,A=R.app;
+  const dist=x=>bar([5,4,3,2,1].map(n=>[n+' ดาว',x.dist[n-1]]),0,'linear-gradient(90deg,#f59e0b,#fbbf24)');
+  const avg=(x,lbl)=>`<div class="rbig">${x.n?x.avg.toFixed(1):'–'} <small>/ 5 · ${x.n} ${lbl}</small></div>`;
+  const tbl=(rows,h)=>rows.length?`<table class="vt"><thead><tr><th>${h}</th><th class="n">คะแนนเฉลี่ย</th><th class="n">จำนวน</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n" style="color:${r[1]<3.5?'var(--red)':'inherit'}">${r[1].toFixed(1)} ★</td><td class="n">${r[2]}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีคะแนนในช่วงนี้</div>';
+  return `<div class="card"><h4>⭐ ความพึงพอใจเที่ยวรถ <small>ผู้ใช้ให้ดาวหลังเที่ยวจบ</small></h4>${avg(T,'ครั้ง')}${dist(T)}</div>
+   <div class="card"><h4>⭐ เรื่องที่ควรปรับปรุง <small>จากผู้ให้ 1–3 ดาว</small></h4>${bar(T.tags,0,'linear-gradient(90deg,#ef4444,#f59e0b)')}</div>
+   <div class="card"><h4>⭐ คะแนนรายคัน <small>ต่ำสุดขึ้นก่อน</small></h4>${tbl(T.plate,'ทะเบียน')}</div>
+   <div class="card"><h4>⭐ คะแนนรายคนขับ <small>ต่ำสุดขึ้นก่อน</small></h4>${tbl(T.driver,'คนขับ')}</div>
+   <div class="card"><h4>📱 ความง่ายในการใช้แอป</h4>${avg(A,'คน')}${dist(A)}</div>
+   <div class="card"><h4>📱 ตรงไหนที่ใช้ยาก</h4>${bar(A.bad,0,'linear-gradient(90deg,#ef4444,#f59e0b)')}<h4 style="margin-top:12px">📱 ส่วนที่ผู้ใช้ชอบ</h4>${bar(A.good,0,'linear-gradient(90deg,#2563eb,#06b6d4)')}</div>`}
 function csv(){const s=DS,L=[],q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},sec=(t,h,rows)=>{L.push('',q(t));L.push(h.map(q).join(','));rows.forEach(r=>L.push(r.map(q).join(',')))};
   L.push(q('RSON-DEPARTURES รายงานผู้บริหาร'),q('ช่วง '+s.from+' ถึง '+s.to));
   sec('ตัวชี้วัด',['รายการ','ช่วงนี้','ช่วงก่อน'],[['เที่ยวรถ',s.kpi.trips,s.prev.trips],['ผู้โดยสาร',s.kpi.pax,s.prev.pax],['จำนวนรถที่ใช้',s.kpi.vehicles,s.prev.vehicles],['สัดส่วนรถจ้าง %',s.kpi.hiredPct,s.prev.hiredPct],['ยกเลิก %',s.kpi.cancelPct,s.prev.cancelPct],['ร้องเรียน',s.kpi.complaints,s.prev.complaints],['รถพร้อมกันสูงสุด/วัน',s.peakMax,''],['รถพร้อมกันเฉลี่ย/วัน',s.peakAvg,'']]);
   sec('รถแต่ละคัน',['ทะเบียน','ประเภทรถ','รถคณะฯ/รถจ้าง','เที่ยว','วันที่ใช้','ผู้โดยสาร','ปลายทาง'],s.vehicles.map(v=>[v.plate,(v.vtype||(v.hired?'รถตู้':'รถ'))+(v.hired?'จ้าง':'คณะ'),v.hired?'รถจ้าง':'รถคณะฯ',v.trips,v.days,v.pax,v.dest.map(d=>d[0]+'('+d[1]+')').join(' ')]));
   [['เส้นทาง',s.routes],['ปลายทาง',s.dest],['ประเภทงาน',s.type],['คนขับ (ขา)',s.drivers],['อาจารย์',s.ins],['วิชาเรียน (R.xxx)',s.rooms],['ร้องเรียนตามสถานะ',s.cStatus],['ร้องเรียนตามหมวด',s.cCat],['คำค้น',s.terms]].forEach(x=>sec(x[0],['รายการ','จำนวน'],x[1]));
   sec('รถพร้อมกันต่อวัน',['วันที่','รวม','รถจ้าง'],s.peak);
+  if(s.rating){const R=s.rating;sec('ความพึงพอใจ',['หัวข้อ','คะแนนเฉลี่ย (เต็ม 5)','จำนวน'],[['เที่ยวรถ',R.trip.avg,R.trip.n],['ความง่ายในการใช้แอป',R.app.avg,R.app.n]]);
+   sec('คะแนนรายคัน',['ทะเบียน','คะแนนเฉลี่ย','จำนวน'],R.trip.plate);sec('คะแนนรายคนขับ',['คนขับ','คะแนนเฉลี่ย','จำนวน'],R.trip.driver);
+   sec('เรื่องที่ควรปรับปรุง (เที่ยวรถ)',['เรื่อง','จำนวน'],R.trip.tags);sec('แอป: ตรงไหนใช้ยาก',['เรื่อง','จำนวน'],R.app.bad);sec('แอป: ส่วนที่ชอบ',['เรื่อง','จำนวน'],R.app.good)}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='rson-report_'+s.from+'_'+s.to+'.csv';a.click()}
-let EXU='',EXP='';
+let EXU='',EXP='',EXA=false;
 const execMsg=(t,ok)=>{$('#execMsg').textContent=t;$('#execMsg').style.color=ok?'var(--blu)':'var(--red)'};
 $('#execGo').onclick=async()=>{
   const u=$('#execUser').value.trim(),p=$('#execPin').value;if(!u||!p)return execMsg('กรอกชื่อผู้ใช้และรหัสผ่าน');
   $('#execGo').disabled=true;execMsg('กำลังตรวจสอบ…',1);
   dSetRange('m');try{const s=await gs('api_login',u,p);EXU=u;EXP=p;$('#execPin').value='';execMsg('');
-    $('#execLogin').style.display='none';$('#execMe').style.display='flex';$('#execName').textContent='👤 '+s.name;loadDash()}
+    EXA=!!s.isAdmin;if(EXMODE==='admin'&&!EXA){EXU='';EXP='';execMsg('บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ');$('#execGo').disabled=false;return}
+    $('#execLogin').style.display='none';$('#execMe').style.display='flex';$('#execName').textContent='👤 '+s.name+(EXA?' (ผู้ดูแลระบบ)':'');USERS=null;UEDIT=null;showView(EXMODE==='admin'?'users':'dash')}
   catch(e){execMsg(e.message||'เกิดข้อผิดพลาด')}
   $('#execGo').disabled=false;
 };
-$('#execOut').onclick=()=>{EXU='';EXP='';DS=null;try{localStorage.removeItem(DKEY)}catch(e){}$('#execStats').innerHTML='';$('#execMe').style.display='none';$('#cpBox').style.display='none';$('#execLogin').style.display='';execMsg('')};
+$('#execOut').onclick=()=>{EXU='';EXP='';DS=null;EXA=false;USERS=null;UEDIT=null;$('#admNav').style.display='none';$('#admPanel').style.display='none';$('#admPanel').innerHTML='';$('#execStats').style.display='';try{localStorage.removeItem(DKEY)}catch(e){}$('#execStats').innerHTML='';$('#execMe').style.display='none';$('#cpBox').style.display='none';$('#execLogin').style.display='';execMsg('')};
 $('#cpOpen').onclick=()=>{const b=$('#cpBox');b.style.display=b.style.display==='grid'?'none':'grid'};
 $('#cpGo').onclick=async()=>{
   const o=$('#cpOld').value,n=$('#cpNew').value,n2=$('#cpNew2').value;
@@ -1083,7 +1184,65 @@ setInterval(()=>{const n=new Date();$('#clock').firstChild.nodeValue=nowHM();
  $('#clockD').textContent='น.';
  const m=n.getMinutes()+'';if(m!==lastMin){lastMin=m;if(S.trips.length&&S.view==='cards')renderList()}},1000);
 /* ================= boot ================= */
-function applyInit(m){S.today=m.today;S.dates=m.dates||[];if(m.vtypes)S.vt=m.vtypes;(m.drivers||[]).forEach(d=>S.drivers[d.first]=d);}
+/* ================= แบบประเมินความพึงพอใจ (admin เปิด/ปิดได้) ================= */
+S.survey={trip:false,app:false};
+const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SVT={tripQ:'การเดินทางครั้งนี้เป็นอย่างไรบ้าง?',tripLowQ:'เสียใจด้วยครับ ควรปรับปรุงเรื่องใด?',tripTags:['ตรงต่อเวลา','ความสะอาดของรถ','มารยาทคนขับ','การขับขี่','ที่นั่งไม่พอ','แอร์/อุณหภูมิ'],
+ appQ:'ใช้งานแอปตารางเดินรถง่ายไหม?',appLowQ:'ขอบคุณครับ ตรงไหนที่ใช้ยาก?',appBad:['หาเที่ยวรถยาก','ตัวหนังสือเล็ก','สับสน ไป/กลับ','โหลดช้า','ข้อมูลไม่ตรง','ปุ่มเยอะเกินไป'],
+ appHighQ:'ยินดีมากครับ ชอบส่วนไหนที่สุด?',appGood:['ดูรถรอบถัดไปได้ทันที','ค้นหาง่าย','โทรหาคนขับได้เลย','อัปเดตเรียลไทม์','ดูรถรายคัน'],thanks:'ขอบคุณครับ 🙏',thanksSub:'ความเห็นของคุณช่วยให้บริการดีขึ้น'};
+const TX=k=>(S.survey.txt&&S.survey.txt[k])||SVT[k];
+// รหัสเครื่อง: 1 เครื่องประเมินได้ครั้งเดียว (ส่งซ้ำ = แก้แถวเดิมในชีต)
+const DEV=(()=>{let d=LSg('busDev','');if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,7);LSs('busDev',d)}return d})();
+const hsh=s=>{let x=5381;for(const c of s)x=(x*33+c.charCodeAt(0))>>>0;return x.toString(36)};
+function setSurvey(v){S.svRaw=v;const ch=S.survey.trip!==v.trip||S.survey.app!==v.app;S.survey={trip:!!v.trip,app:!!v.app,appRound:v.appRound||1,tripEvery:v.tripEvery||7,txt:v.txt||null};
+  const c=$('#rateAppCard');if(c)c.style.display=S.survey.app?'':'none';
+  if(RS&&!S.survey[RS.kind])closeRS(true);if(ch&&S.trips.length)render()}
+function tripEnd(t){if(!t||!t.go)return 0;const ow=oneWay(t);return new Date(t.date+'T00:00:00').getTime()+(mins(ow?t.go:t.back)+(ow?60:30))*60e3}
+const rKey=t=>t.date+'|'+t.go+'|'+(t.plateGo||'')+'|'+(t.raw||'').slice(0,40);
+function tripInfo(t){const l=leg(t,'go');return {key:rKey(t),date:t.date,time:t.go+(oneWay(t)?'':'–'+t.back),plate:t.plateGo||t.plateBack||'',driver:t.driverGo||t.driverBack||'',route:l.o+' → '+l.d,vlab:(t.plateGo?vlab(t.plateGo,t.hiredGo):''),end:tripEnd(t),c:!!t.cancelled}}
+function markSeen(id){const t=S.trips.find(x=>x.id===id);if(!t||t.cancelled)return;const s=LSg('busSeen',{}),i=tripInfo(t);s[i.key]=i;
+  const ks=Object.keys(s).sort((a,b)=>s[b].end-s[a].end);ks.slice(60).forEach(k=>delete s[k]);LSs('busSeen',s)}
+function rateBtn(t,k){if(!S.survey.trip||t.cancelled||Date.now()<tripEnd(t)||(k==='go'&&!oneWay(t)))return'';const r=LSg('busRated',{})[rKey(t)];
+  return r?`<span class="rb done">${'★'.repeat(r)}${'☆'.repeat(5-r)} ให้คะแนนแล้ว</span>`:`<button class="link rb" onclick="event.stopPropagation();rateTrip('${t.id}')">☆ ให้คะแนนเที่ยวนี้</button>`}
+function rateTrip(id){const t=S.trips.find(x=>x.id===id);if(!t)return;openRS({kind:'trip',info:tripInfo(t),manual:true})}
+let RS=null;
+function openRS(o){if(!S.survey[o.kind])return;RS=Object.assign({id:o.kind==='trip'?'T'+DEV+'-'+hsh(o.info.key):'A'+DEV+'-r'+(S.survey.appRound||1),stars:0,step:1,tags:new Set()},o);
+  let el=$('#rs');if(!el){el=document.createElement('div');el.id='rs';document.body.appendChild(el)}drawRS()}
+function closeRS(silent){const el=$('#rs');if(el)el.remove();if(!silent&&RS&&!RS.stars){const st=LSg('busRS',{});
+   if(RS.kind==='trip'&&!RS.manual){const sk=LSg('busSkip',{});sk[RS.info.key]=1;LSs('busSkip',sk);st.dis=(st.dis||0)+1;if(st.dis>=3){st.mute=Date.now()+30*864e5;st.dis=0}}
+   if(RS.kind==='app'&&!RS.manual)st.appNext=Date.now()+7*864e5;LSs('busRS',st)}RS=null}
+function drawRS(){const r=RS,el=$('#rs');if(!r||!el)return;const i=r.info||{};
+  const stars=(sz)=>`<div class="rss ${sz||''}">${[1,2,3,4,5].map(n=>`<button aria-label="${n} ดาว" class="${n<=r.stars?'on':''}" onclick="rsStar(${n})">★</button>`).join('')}</div>`;
+  let b='';
+  if(r.step===1)b=r.kind==='trip'?`<div class="rst">เที่ยวรถ ${esc(thDate(i.date,{weekday:'short',day:'numeric',month:'short'}))} · ${esc(i.time)} น.</div><div class="rsq">${esc(TX('tripQ'))}</div>
+      <div class="rsi">${i.plate?`<b>${esc(i.plate)}</b> ${esc(i.vlab)} · `:''}${esc(i.route)}</div>${stars()}<div class="rsl"><span>ไม่พอใจ</span><span>พอใจมาก</span></div>
+      <div class="rsn">แตะดาวครั้งเดียวก็ส่งได้${r.manual?'':' · <u onclick="closeRS()">ไม่ได้ใช้รถเที่ยวนี้</u>'}</div>`
+    :`<div class="rst">ใช้เวลาไม่ถึง 10 วินาที</div><div class="rsq">${esc(TX('appQ'))}</div>${stars()}<div class="rsl"><span>ใช้ยาก</span><span>ใช้ง่ายมาก</span></div>
+      <div class="rsn">แตะดาวครั้งเดียวก็ส่งได้${r.manual?'':' · <u onclick="closeRS()">ไว้ทีหลัง</u>'}</div>`;
+  else if(r.step===2){const low=r.stars<=3,list=TX(r.kind==='trip'?'tripTags':low?'appBad':'appGood');
+    const q=esc(TX(r.kind==='trip'?'tripLowQ':low?'appLowQ':'appHighQ'));
+    b=`<div class="rsq">${q}</div>${stars('sm')}<div class="rsc">${list.map(x=>`<button class="${r.tags.has(x)?(low?'bad':'good'):''}" onclick="rsTag(this)">${esc(x)}</button>`).join('')}</div>
+      <textarea id="rsTxt" maxlength="500" placeholder="${r.kind==='trip'?'เพิ่มเติม (ถ้ามี)…':low?'อยากให้ปรับหรือเพิ่มอะไร…':'ข้อเสนอแนะเพิ่มเติม…'}">${esc(r.comment||'')}</textarea>
+      <button class="btn rsb" onclick="rsSend()">ส่งความคิดเห็น</button><div class="rsn">กด ✕ ก็ได้ ระบบบันทึก ${r.stars} ดาวไว้แล้ว</div>`}
+  else b=`<div class="rsok"><div class="rss big">${'★'.repeat(r.stars)}</div><div class="rsq">${esc(TX('thanks'))}</div><div class="rst">${esc(TX('thanksSub'))}</div></div>`;
+  el.innerHTML=`<div class="rsbox"><button class="rsx" aria-label="ปิด" onclick="closeRS()">✕</button>${b}</div>`}
+function rsTag(b){const x=b.textContent;RS.tags.has(x)?RS.tags.delete(x):RS.tags.add(x);RS.comment=($('#rsTxt')||{}).value||'';drawRS()}
+function rsPayload(){const r=RS,i=r.info||{};return {id:r.id,kind:r.kind,stars:r.stars,tags:[...r.tags],comment:r.comment||'',date:i.date,plate:i.plate,driver:i.driver,route:i.route,time:i.time}}
+function rsDone(){const r=RS,st=LSg('busRS',{});st.dis=0;if(r.kind==='app')st.appDone=S.survey.appRound||1;LSs('busRS',st);
+  if(r.kind==='trip'){const m=LSg('busRated',{});m[r.info.key]=r.stars;LSs('busRated',m);render()}}
+function rsStar(n){const r=RS;if(!r)return;const first=!r.stars;r.stars=n;if(r.step===1){r.step=(r.kind==='trip'&&n>=4)?3:2}
+  if(first)rsDone();else if(r.kind==='trip'){const m=LSg('busRated',{});m[r.info.key]=n;LSs('busRated',m)}
+  drawRS();gs('api_rate',rsPayload()).catch(()=>{});if(r.step===3)setTimeout(()=>{if(RS===r)closeRS(true)},2200)}
+function rsSend(){const r=RS;r.comment=($('#rsTxt')||{}).value||'';gs('api_rate',rsPayload()).catch(()=>{});r.step=3;drawRS();setTimeout(()=>{if(RS===r)closeRS(true)},2200)}
+function askApp(manual){openRS({kind:'app',manual:!!manual})}
+function maybeAsk(){if(RS)return;const now=Date.now(),st=LSg('busRS',{}),today=S.today;
+  const days=new Set(st.days||[]);days.add(today);st.days=[...days].slice(-10);LSs('busRS',st);
+  if(st.day===today)return;
+  if(S.survey.trip&&!(st.mute>now)&&now-(st.tripLast||0)>=(S.survey.tripEvery||7)*864e5-36e5){const seen=LSg('busSeen',{}),rated=LSg('busRated',{}),sk=LSg('busSkip',{});
+    const c=Object.values(seen).filter(i=>!i.c&&i.end&&i.end<now&&now-i.end<2*864e5&&!rated[i.key]&&!sk[i.key]).sort((a,b)=>b.end-a.end)[0];
+    if(c){st.day=today;st.tripLast=now;LSs('busRS',st);openRS({kind:'trip',info:c});return}}
+  if(S.survey.app&&st.days.length>=3&&st.appDone!==(S.survey.appRound||1)&&now>=(st.appNext||0)){st.day=today;LSs('busRS',st);openRS({kind:'app'})}}
+function applyInit(m){S.today=m.today;S.dates=m.dates||[];if(m.vtypes)S.vt=m.vtypes;if(m.data&&m.data.survey)setSurvey(m.data.survey);(m.drivers||[]).forEach(d=>S.drivers[d.first]=d);}
 (async function(){
   setHH();S.from=S.today;S.to=S.today;$('#cDate').value=S.today;
   try{const c=JSON.parse(localStorage.getItem('busCache')||'null');
@@ -1095,6 +1254,7 @@ function applyInit(m){S.today=m.today;S.dates=m.dates||[];if(m.vtypes)S.vt=m.vty
     $('#cDate').value=S.today;renderQuick();S.hash='';await loadRange(m.data);
     if(!S.trips.length)render();
     gs('api_getDays',addDays(S.today,1),addDays(S.today,1)).then(r=>{r.days.forEach(d=>S.dc[d.date]=d.trips);saveLocal()}).catch(()=>{});
+    setTimeout(maybeAsk,2500);
     try{if(localStorage.getItem('busOpenDay')!==S.today){localStorage.setItem('busOpenDay',S.today);logEvent('open','')}}catch(e){logEvent('open','')}
   }catch(e){setLive('off');if(!S.trips.length)$('#list').innerHTML='<div class="empty">โหลดข้อมูลไม่สำเร็จ: '+esc(e.message||e)+'</div>'}
 })();
