@@ -643,7 +643,7 @@ const DIMS=[
  {k:'type',l:'ประเภทงาน',g:t=>[t.type]},
  {k:'place',l:'สถานที่',g:t=>[t.place]},
  {k:'instructor',l:'อาจารย์',g:t=>[t.instructor]},
- {k:'rooms',l:'ห้อง/กลุ่ม',g:t=>t.rooms},
+ {k:'rooms',l:'ห้อง/กลุ่ม',g:t=>roomsOf(t)},
  {k:'plate',l:'ทะเบียน',g:t=>[t.plateGo,t.plateBack]},
  {k:'driver',l:'คนขับ',g:t=>[t.driverGo,t.driverBack]},
  {k:'fleet',l:'ประเภทรถ',g:t=>[(t.hiredGo||t.hiredBack)?'รถจ้าง':'รถคณะฯ']},
@@ -692,11 +692,14 @@ function filtered(){
   const q=S.q.trim().toLowerCase().replace(/^อ\.\s*/,'');
   return S.trips.filter(t=>{
     for(const d of DIMS){const sel=S.F[d.k];if(sel&&sel.size&&!vals(d,t).some(v=>sel.has(v)))return false}
-    if(q){const hay=(t.raw+' '+(t.rooms||[]).join(' ')+' '+t.plateGo+' '+t.plateBack+' '+(t.plateGo+t.plateBack).replace(/-/g,'')+' '+t.driverGo+' '+t.driverBack+' '+t.remark).toLowerCase();if(!hay.includes(q))return false}
+    if(q){const hay=(t.raw+' '+roomsOf(t).map(r=>r+' '+r.replace(/\s/g,'')).join(' ')+' '+t.plateGo+' '+t.plateBack+' '+(t.plateGo+t.plateBack).replace(/-/g,'')+' '+t.driverGo+' '+t.driverBack+' '+t.remark).toLowerCase();if(!hay.includes(q))return false}
     return true;
   });
 }
-const SK={date:t=>t.date+t.go,go:t=>t.go,back:t=>t.back,type:t=>t.type,place:t=>t.place,instructor:t=>t.instructor,students:t=>t.students,rooms:t=>t.rooms.join(),plate:t=>t.plateGo,driver:t=>t.driverGo,pb:t=>t.plateBack,db:t=>t.driverBack,remark:t=>t.remark};
+// รหัสวิชาเต็ม: R.474 → RANS474, RANI 307 → RANI307 (อ่านจากชื่องานด้วย ใช้ได้แม้ Code.gs ยังเป็นรุ่นเก่า)
+const normRoom=s=>String(s||'').replace(/\s/g,'').replace(/^R\.(\d+)$/,'RANS$1').replace(/^([A-Z]+)(\d+)$/,'$1 $2');
+const roomsOf=t=>[...new Set([...(t.rooms||[]),...((t.raw||'').match(/\bRAN[A-Z]\s?\d{3}|R\.\s?\d+/g)||[])].map(normRoom).filter(Boolean))];
+const SK={date:t=>t.date+t.go,go:t=>t.go,back:t=>t.back,type:t=>t.type,place:t=>t.place,instructor:t=>t.instructor,students:t=>t.students,rooms:t=>roomsOf(t).join(),plate:t=>t.plateGo,driver:t=>t.driverGo,pb:t=>t.plateBack,db:t=>t.driverBack,remark:t=>t.remark};
 function sorted(a){const f=SK[S.sort.k]||SK.date;return [...a].sort((x,y)=>{const p=f(x),q=f(y);const n=t=>Number(t.id.split('-').pop());return (p>q?1:p<q?-1:(x.date+x.go>y.date+y.go?(x.date+x.go<y.date+y.go?-1:1):n(x)-n(y)))*S.sort.d})}
 
 /* ================= render ================= */
@@ -793,7 +796,7 @@ function heroKey(g){const l=leg(g.t,g.k);return [g.tm,g.k,l.p||'-',l.d].join('|'
 function heroRow(g){
   const t=g.t,l=leg(t,g.k),key=heroKey(g),open=S.heroOpen.has(key),ok=g.k==='go'?'back':'go';
   const who=g.items.map(x=>'อ.'+esc(x.instructor||'-')+(x.students?' · '+x.students+' คน':'')).join(' / ');
-  const rooms=[...new Set(g.items.flatMap(x=>x.rooms))].join(', ');
+  const rooms=[...new Set(g.items.flatMap(roomsOf))].join(', ');
   const rem=[...new Set(g.items.map(x=>x.cancelled?'':(/^\d+$/.test(x.remark)?'หมายเหตุ '+x.remark:x.remark)).concat(g.items.map(x=>x.note)).filter(Boolean))];
   const other=g.k==='go'?(oneWay(t)?'':t.back):t.go;
   return `<div class="hrw ${g.k} ${open?'open':''}" data-key="${esc(key)}" onclick="toggleHero(this)">
@@ -824,7 +827,7 @@ function renderHero(L){
 function tripCard(g){
   const t=g.t,k=g.k,st=kstatus(g),l=leg(t,k),star=g.items.find(starOn);
   const grp=g.items.map(x=>`${x.instructor?'อ.'+esc(x.instructor):'—'}${x.students?' '+x.students+' คน':''}`);
-  const rooms=[...new Set(g.items.flatMap(x=>x.rooms))].join(', ');
+  const rooms=[...new Set(g.items.flatMap(roomsOf))].join(', ');
   const rem=[...new Set(g.items.map(x=>x.cancelled?'':x.remark).concat(g.items.map(x=>x.note)).filter(Boolean))];
   const chg=g.items.filter(x=>x.changedAt&&Date.now()-x.changedAt<48*3600e3).map(prevTxt).filter(Boolean);
   const tms=x=>[...new Set(g.items.map(i=>x==='go'?i.go:i.back).filter(Boolean))].sort();
@@ -1032,7 +1035,7 @@ function renderStats(s){DS=s;const k=s.kpi,p=s.prev,days=(new Date(s.to)-new Dat
    <div class="card wide"><h4>🕒 ช่วงเวลาออกรถ <small>${hb?'ออกมากสุด '+String(hb).padStart(2,'0')+':00–'+String(hb).padStart(2,'0')+':59 น. = '+hbv+' เที่ยว':''}</small></h4><div class="dsc">จำนวนเที่ยวรถที่ออก (เวลาไป) ในแต่ละชั่วโมง รวมทุกวันในช่วงที่เลือก — ใช้ดูว่าควรมีรถและคนขับพร้อมช่วงไหนมากที่สุด</div>${cols(hk,[['เที่ยวรถ','#2563eb',hv]],x=>String(x).padStart(2,'0')+' น.')}</div>
    <div class="card"><h4>🧑‍✈️ ภาระงานคนขับ <small>จำนวนขา</small></h4>${bar(s.drivers,0,'linear-gradient(90deg,#06b6d4,#2563eb)')}</div>
    <div class="card"><h4>👩‍🏫 อาจารย์ที่ใช้บริการบ่อย</h4>${bar(s.ins)}</div>
-   <div class="card"><h4>🏫 วิชาเรียน (R.xxx) ที่ใช้บ่อย</h4>${bar(s.rooms)}</div>
+   <div class="card"><h4>🏫 วิชาเรียน (RANS/RANI) ที่ใช้บ่อย</h4>${bar(s.rooms.map(x=>[normRoom(x[0]),x[1]]))}</div>
    <div class="card"><h4>📣 ร้องเรียนตามสถานะ</h4>${donut(s.cStatus.filter(x=>x[1]),'เรื่อง')}</div>
    <div class="card"><h4>📣 ร้องเรียนตามหมวด</h4>${bar(s.cCat,0,'linear-gradient(90deg,#ef4444,#f59e0b)')}</div>
    <div class="card"><h4>🔎 คำค้นยอดนิยม <small>ค้น ${s.searches} ครั้ง</small></h4>${bar(s.terms)}</div>
