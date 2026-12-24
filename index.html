@@ -1175,7 +1175,7 @@ async function applyFest(f,preview){const b=document.body;
   const u=await festImg(f.key);if(!u){if(preview)toast('ยังไม่มีรูป fest/'+f.key+'.png ใน GitHub');return}
   if(!preview)LSs('busFestC',{key:f.key,greet:f.greet,until:f.until,anim:f.anim,u});
   $$('nav.capsule .ic').forEach(x=>x.style.backgroundImage='url("'+u+'")');b.classList.add('fest');
-  const seen=LSg('busFest',{}),d=S.today||'';if(preview||seen[f.key]!==d){if(!preview){seen[f.key]=d;LSs('busFest',seen)}festGreet(f.greet);if(preview||f.anim!==false)festFx(f.key)}}
+  const seen=LSg('busFest2',{}),d=S.today||'';if(preview||seen[f.key]!==d){if(!preview){seen[f.key]=d;LSs('busFest2',seen)}festGreet(f.greet);if(preview||f.anim!==false)festFx(f.key)}}
 const FXP={xmas:['sn'],newyear:['cf'],cny:['🧧','🌸','🪙'],songkran:['💧','💦'],loy:['✨','🪷'],mother:['🤍','🌼'],father:['💛','🌼']};
 function festFx(k){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
   const old=$('#fxl');if(old)old.remove();const L=document.createElement('div');L.id='fxl';L.className='fxl';const P=FXP[k]||[],cols=['#f472b6','#fbbf24','#60a5fa','#a78bfa','#34d399','#fb923c'];
@@ -1358,7 +1358,7 @@ function applyInit(m){S.today=m.today;S.dates=m.dates||[];if(m.vtypes)S.vt=m.vty
 /* แสดงไอคอนเทศกาลทันทีจากค่าที่จำไว้ ไม่ต้องรอเซิร์ฟเวอร์ */
 (function festBoot(){const c=LSg('busFestC',null),n=new Date(),d=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
   if(!c||!c.u||!c.until||d>c.until)return;$$('nav.capsule .ic').forEach(x=>x.style.backgroundImage='url("'+c.u+'")');document.body.classList.add('fest');FEST=c.key+'|'+c.greet;
-  const seen=LSg('busFest',{});if(seen[c.key]!==d){seen[c.key]=d;LSs('busFest',seen);setTimeout(()=>{festGreet(c.greet);if(c.anim!==false)festFx(c.key)},300)}})();
+  const seen=LSg('busFest2',{});if(seen[c.key]!==d){seen[c.key]=d;LSs('busFest2',seen);setTimeout(()=>{festGreet(c.greet);if(c.anim!==false)festFx(c.key)},300)}})();
 (async function(){
   setHH();S.from=S.today;S.to=S.today;$('#cDate').value=S.today;
   try{const c=JSON.parse(localStorage.getItem('busCache')||'null');
