@@ -1175,9 +1175,18 @@ async function applyFest(f,preview){const b=document.body;
   const u=await festImg(f.key);if(!u){if(preview)toast('ยังไม่มีรูป fest/'+f.key+'.png ใน GitHub');return}
   if(!preview)LSs('busFestC',{key:f.key,greet:f.greet,until:f.until,anim:f.anim,u});
   $$('nav.capsule .ic').forEach(x=>x.style.backgroundImage='url("'+u+'")');b.classList.add('fest');
-  const seen=LSg('busFest2',{}),d=S.today||'';if(preview||seen[f.key]!==d){if(!preview){seen[f.key]=d;LSs('busFest2',seen)}festGreet(f.greet)}if(preview||(f.anim!==false&&!FXDONE))festFx(f.key)}
+  const seen=LSg('busFest2',{}),d=S.today||'';if(preview)festGreet(f.greet);else if(!GDONE)festGreet(pickGreet(f.key,f.greet));if(preview||(f.anim!==false&&!FXDONE))festFx(f.key)}
 const FXP={xmas:['sn'],newyear:['cf'],cny:['🧧','🌸','🪙'],songkran:['💧','💦'],loy:['✨','🪷'],mother:['🤍','🌼'],father:['💛','🌼']};
-let FXDONE=false;
+let FXDONE=false,GDONE=false;
+const FGREET={xmas:['Merry Christmas 🎄','สุขสันต์วันคริสต์มาส 🎅','ขอให้มีความสุขในเทศกาลแห่งการให้ 🎁','ซานต้ามาส่งความสุขถึงคุณแล้ว 🦌','Ho Ho Ho! เดินทางปลอดภัยนะ ❄️'],
+ newyear:['สวัสดีปีใหม่ ✨','Happy New Year 🎉','ขอให้ปีใหม่นี้เดินทางราบรื่น 🚐','ปีใหม่ ใจใหม่ สุขภาพแข็งแรง 💪','ขอให้ทุกวันเป็นวันที่ดี 🌟'],
+ cny:['ซินเจียยู่อี่ ซินนี้ฮวดไช้ 🧧','ตรุษจีนนี้ ขอให้เฮง ๆ ปัง ๆ 🐉','ขอให้ร่ำรวย สุขภาพแข็งแรง 🪙','เดินทางปลอดภัย โชคดีตลอดปี 🏮'],
+ songkran:['สุขสันต์วันสงกรานต์ 💦','สงกรานต์นี้ เดินทางปลอดภัยนะ 🚐','ขอให้ชุ่มฉ่ำ เย็นกายเย็นใจ 💧','สวัสดีปีใหม่ไทย 🌼'],
+ loy:['สุขสันต์วันลอยกระทง 🪷','ลอยทุกข์ไปกับสายน้ำ ✨','ขอให้สมหวังทุกคำอธิษฐาน 🌕','คืนเพ็ญเดือนสิบสอง สุขใจทุกคน 🕯️'],
+ mother:['12 สิงหาคม วันแม่แห่งชาติ','รักแม่ให้มาก ๆ นะ 🤍','กลับบ้านไปกอดแม่กันเถอะ 🌼','ขอบคุณแม่ทุกคน 💐'],
+ father:['5 ธันวาคม วันพ่อแห่งชาติ','รักพ่อให้มาก ๆ นะ 💛','ขอบคุณพ่อทุกคน 🌼','กลับบ้านไปหาพ่อกันเถอะ 🚐']};
+function pickGreet(k,g){GDONE=true;const L=[...new Set([g].concat(FGREET[k]||[]).filter(Boolean))];if(L.length<2)return L[0]||'';
+  const last=LSg('busGreetLast','');let x;do{x=L[Math.floor(Math.random()*L.length)]}while(x===last);LSs('busGreetLast',x);return x}
 function festFx(k){FXDONE=true;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
   const old=$('#fxl');if(old)old.remove();const L=document.createElement('div');L.id='fxl';L.className='fxl';const P=FXP[k]||[],cols=['#f472b6','#fbbf24','#60a5fa','#a78bfa','#34d399','#fb923c'];
   for(let i=0;i<(P[0]==='sn'?60:P[0]==='cf'?55:26);i++){const s=document.createElement('span'),t=P[i%P.length],z=Math.random();s.className='fxp';
@@ -1359,7 +1368,7 @@ function applyInit(m){S.today=m.today;S.dates=m.dates||[];if(m.vtypes)S.vt=m.vty
 /* แสดงไอคอนเทศกาลทันทีจากค่าที่จำไว้ ไม่ต้องรอเซิร์ฟเวอร์ */
 (function festBoot(){const c=LSg('busFestC',null),n=new Date(),d=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
   if(!c||!c.u||!c.until||d>c.until)return;$$('nav.capsule .ic').forEach(x=>x.style.backgroundImage='url("'+c.u+'")');document.body.classList.add('fest');FEST=c.key+'|'+c.greet;
-  const seen=LSg('busFest2',{});if(seen[c.key]!==d){seen[c.key]=d;LSs('busFest2',seen);setTimeout(()=>festGreet(c.greet),300)}if(c.anim!==false){FXDONE=true;setTimeout(()=>festFx(c.key),300)}})();
+  GDONE=true;setTimeout(()=>festGreet(pickGreet(c.key,c.greet)),300);if(c.anim!==false){FXDONE=true;setTimeout(()=>festFx(c.key),300)}})();
 (async function(){
   setHH();S.from=S.today;S.to=S.today;$('#cDate').value=S.today;
   try{const c=JSON.parse(localStorage.getItem('busCache')||'null');
