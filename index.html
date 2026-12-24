@@ -458,6 +458,25 @@ nav.capsule button.on.k3{background:linear-gradient(135deg,#fb923c,#c2410c);box-
 nav.capsule button.on.k4{background:linear-gradient(135deg,#fbbf24,#d97706);box-shadow:0 8px 18px -6px rgba(245,158,11,.8),inset 0 1px 0 rgba(255,255,255,.4)}
 nav.capsule button.on.k4 .ic svg path{fill:#fff;stroke:#fff}
 main{padding-bottom:110px}
+/* ===== ไอคอนเมนูตามเทศกาล (รูป fest/<key>.png = 4 ไอคอนเรียงแถว) ===== */
+body.fest nav.capsule button .ic{width:44px;height:44px;margin:-5px 0;border-radius:50%;background-color:#fff;background-repeat:no-repeat;background-size:400% auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+body.fest nav.capsule button .ic svg{display:none}
+body.fest nav.capsule button.k1 .ic{background-position:0% 50%}body.fest nav.capsule button.k2 .ic{background-position:33.33% 50%}
+body.fest nav.capsule button.k3 .ic{background-position:66.67% 50%}body.fest nav.capsule button.k4 .ic{background-position:100% 50%}
+.fgreet{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,10px);opacity:0;z-index:41;pointer-events:none;
+ background:#fff;color:#13238f;font:600 14.5px Kanit,system-ui,sans-serif;padding:8px 16px;border-radius:999px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+ box-shadow:0 10px 24px -10px rgba(19,35,143,.55);border:1px solid #e0e7ff;transition:all .35s ease}
+.fgreet.on{opacity:1;transform:translate(-50%,0)}
+.frow{display:flex;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);border-radius:10px}.frow.now{background:#fff7ed}.frow.off{opacity:.6}
+.fic{width:44px;height:44px;flex:none;border-radius:12px;background:#fff var(--fimg,none) no-repeat 0% 50%/400% auto;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
+.fmain{flex:1;min-width:0}.fh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fst{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--pan2);color:var(--mut)}.fst.on{background:#e0e7ff;color:#13238f;font-weight:600}.fst.off{background:#fef3c7;color:#92400e}
+.fin{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:13px}.fin input{font:inherit;font-size:13px;border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--pan);color:var(--txt);width:auto}.fin .fg{flex:1;min-width:180px}
+.fact{display:flex;flex-direction:column;gap:6px;align-items:flex-end}.fact button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--pan);color:var(--time);border-radius:8px;padding:4px 8px;white-space:nowrap;cursor:pointer}
+.fsw{display:inline-flex;align-items:center;gap:8px;font-size:14px}.fsw input{appearance:none!important;-webkit-appearance:none!important;width:46px!important;height:26px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:#cbd5e1!important;position:relative;margin:0!important;cursor:pointer}
+.fsw input::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}.fsw input:checked{background:#4f6bff!important}.fsw input:checked::after{left:23px}
+#admNav .lmode{overflow-x:auto;scrollbar-width:none}#admNav .lmode button{white-space:nowrap;flex:1 0 auto}
+.fin input[type=date]{flex:1 1 120px;min-width:0;width:auto!important}
+@media(max-width:600px){.frow{flex-wrap:wrap}.fact{flex-direction:row;width:100%;justify-content:space-between;align-items:center}}
 
 /* ===== กรอบถัดไป: แถวย่อ กางทีละคัน ===== */
 .hlist{display:grid;gap:6px}
@@ -621,7 +640,7 @@ body.dark .rss button{color:#334155}body.dark .rss button.on{color:#f59e0b}
           <button class="btn" id="cpGo">บันทึกรหัสใหม่</button></div>
         <div id="execMsg" style="font-size:13px;color:var(--red);margin-top:6px"></div>
       </div>
-      <div id="admNav" class="anav" style="display:none"><div class="lmode" style="max-width:640px"><button data-v="dash">📊 แดชบอร์ด</button><button data-v="users">👥 ผู้ใช้งาน</button><button data-v="survey">⭐ แบบประเมิน</button><button data-v="arch">📦 คลังข้อมูล</button></div></div>
+      <div id="admNav" class="anav" style="display:none"><div class="lmode" style="max-width:640px"><button data-v="dash">📊 แดชบอร์ด</button><button data-v="users">👥 ผู้ใช้งาน</button><button data-v="survey">⭐ แบบประเมิน</button><button data-v="arch">📦 คลังข้อมูล</button><button data-v="fest">🎉 เทศกาล</button></div></div>
       <div id="admPanel" style="display:none"></div>
       <div id="execStats"></div>
     </div>
@@ -650,7 +669,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const gs=(fn,...a)=>{
   if(!/^https:\/\/script\.google\.com\//.test(API_URL))return Promise.reject(new Error('ยังไม่ได้ตั้งค่า API_URL ใน index.html'));
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),/^api_(analytics|closeMonth|newMonth)$/.test(fn)?60000:25000);
-  const req=(fn==='api_submitComplaint'||fn==='api_login'||fn==='api_analytics'||fn==='api_changePassword'||fn==='api_rate'||fn==='api_setSurvey'||fn==='api_setSurveyText'||fn==='api_users'||fn==='api_userSave'||fn==='api_userDelete'||fn==='api_archiveInfo'||fn==='api_closeMonth'||fn==='api_newMonth')
+  const req=(fn==='api_submitComplaint'||fn==='api_login'||fn==='api_analytics'||fn==='api_changePassword'||fn==='api_rate'||fn==='api_setSurvey'||fn==='api_setSurveyText'||fn==='api_users'||fn==='api_userSave'||fn==='api_userDelete'||fn==='api_archiveInfo'||fn==='api_closeMonth'||fn==='api_newMonth'||fn==='api_festList'||fn==='api_festSave')
     ?fetch(API_URL,{method:'POST',body:JSON.stringify({fn,args:a}),signal:ctl.signal})
     :fetch(API_URL+'?fn='+fn+'&args='+encodeURIComponent(JSON.stringify(a)),{signal:ctl.signal});
   return req.then(r=>r.json()).then(j=>{clearTimeout(tm);if(!j.ok)throw new Error(j.error||'API error');return j.data})
@@ -697,7 +716,7 @@ function fromCache(f,t){const out=[];for(let d=f;d<=t;d=addDays(d,1)){if(!S.dc[d
 function saveLocal(){try{localStorage.setItem('busCache',JSON.stringify({today:S.today,dates:S.dates,drivers:Object.values(S.drivers),vtypes:S.vt||{},dc:Object.fromEntries(Object.entries(S.dc).filter(([d])=>d>=addDays(S.today,-1)&&d<=addDays(S.today,2)))}))}catch(e){}}
 async function loadRange(pre){
   const r=pre||await gs('api_getDays',S.from,S.to);
-  r.days.forEach(d=>S.dc[d.date]=d.trips);saveLocal();if(r.survey)setSurvey(r.survey);
+  r.days.forEach(d=>S.dc[d.date]=d.trips);saveLocal();if(r.survey)setSurvey(r.survey);if('fest' in r)setFest(r.fest);
   const flat=[];r.days.forEach(d=>d.trips.forEach(t=>flat.push(t)));
   const h=JSON.stringify(flat);
   const nm={},ch=[];flat.forEach(t=>{const k=tkey(t),{id,...rest}=t,j=JSON.stringify(rest);nm[k]=j;if(S.prevMap&&S.prevMap[k]!==j)ch.push(k)});
@@ -995,7 +1014,7 @@ function setMode(m){EXMODE=m;$('#ovlTitle').textContent=m==='admin'?'⚙️ ส�
 function openExec(m){$('#execOvl').style.display='flex';setMode(m||'exec');(EXU?$('#execClose'):$('#execUser')).focus()}
 function showView(v){AV=v;$('#admNav').style.display=EXA?'':'none';$$('#admNav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('#execStats').style.display=v==='dash'?'':'none';$('#admPanel').style.display=v==='dash'?'none':'';
-  if(v==='dash'){if(!DS)loadDash()}else if(v==='arch')renderArch();else if(v==='survey'){$('#admPanel').innerHTML=svCard({survey:S.svRaw||S.survey});bindSv()}else renderUsers()}
+  if(v==='dash'){if(!DS)loadDash()}else if(v==='arch')renderArch();else if(v==='fest')renderFest();else if(v==='survey'){$('#admPanel').innerHTML=svCard({survey:S.svRaw||S.survey});bindSv()}else renderUsers()}
 let ARCH=null,ABUSY=false,ANOTE='';
 async function renderArch(reload){const P=$('#admPanel');if(!ARCH||reload){P.innerHTML='<div class="card empty">กำลังโหลดข้อมูลคลัง…</div>';try{ARCH=await gs('api_archiveInfo',EXU,EXP)}catch(e){P.innerHTML='<div class="card empty">'+esc(e.message)+'</div>';return}}
   if(AV!=='arch')return;const a=ARCH;
@@ -1140,6 +1159,34 @@ function bindSv(){
   if($('#svReset'))$('#svReset').onclick=()=>{if(confirm('คืนข้อความทั้งหมดเป็นค่าเริ่มต้น?'))svPut('api_setSurveyText',{})};
   $$('.sv input').forEach(x=>x.onchange=async()=>{x.disabled=true;try{const o=await gs('api_setSurvey',EXU,EXP,x.dataset.k,x.checked);S.svRaw=o;setSurvey(o);showView('survey')}catch(e){x.checked=!x.checked;execMsg(e.message||'บันทึกไม่สำเร็จ')}x.disabled=false});
 }
+/* ===== เทศกาล ===== */
+const FEST_URL='fest/';let FEST=null,FADM=null;
+function festImg(k){return new Promise(ok=>{const t=e=>{const i=new Image();i.onload=()=>ok(FEST_URL+k+'.'+e);i.onerror=()=>e==='png'?t('jpg'):ok(null);i.src=FEST_URL+k+'.'+e};t('png')})}
+async function applyFest(f,preview){const b=document.body;
+  if(!f){b.classList.remove('fest');$$('nav.capsule .ic').forEach(x=>x.style.backgroundImage='');return}
+  const u=await festImg(f.key);if(!u){if(preview)toast('ยังไม่มีรูป fest/'+f.key+'.png ใน GitHub');return}
+  $$('nav.capsule .ic').forEach(x=>x.style.backgroundImage='url("'+u+'")');b.classList.add('fest');
+  const seen=LSg('busFest',{}),d=S.today||'';if(preview||seen[f.key]!==d){if(!preview){seen[f.key]=d;LSs('busFest',seen)}festGreet(f.greet)}}
+function festGreet(t){if(!t)return;let g=$('#fgreet');if(!g){g=document.createElement('div');g.id='fgreet';g.className='fgreet';document.body.appendChild(g)}
+  g.textContent=t;requestAnimationFrame(()=>g.classList.add('on'));clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('on'),5000)}
+function setFest(f){const k=f?f.key+'|'+f.greet:'';if(FEST===k)return;FEST=k;applyFest(f)}
+const FICO={xmas:'🎄',newyear:'✨',cny:'🧧',songkran:'💦',loy:'🪷',mother:'💐',father:'💛'};
+async function renderFest(reload){const P=$('#admPanel');if(!FADM||reload){P.innerHTML='<div class="card empty">กำลังโหลด…</div>';try{FADM=await gs('api_festList',EXU,EXP)}catch(e){P.innerHTML='<div class="card empty">'+esc(e.message)+'</div>';return}}
+  const a=FADM,T=new Date(a.today+'T12:00:00'),dd=s=>Math.round((new Date(s+'T12:00:00')-T)/864e5);
+  const st=it=>!it.from?['off','ยังไม่ได้ใส่วันที่ปีนี้']:!it.on||!a.all?['','ปิดอยู่']:a.today>=it.from&&a.today<=it.to?['on','กำลังแสดงอยู่']:['','อีก '+dd(it.from)+' วัน'];
+  P.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><b style="font-size:16px;color:var(--time)">🎉 ไอคอนเมนูตามเทศกาล</b>
+   <label class="fsw">เปิดใช้ทั้งหมด <input type="checkbox" id="fAll" ${a.all?'checked':''}></label></div>
+   <div style="font-size:13px;color:var(--mut);margin-bottom:8px">เปลี่ยนเองอัตโนมัติตามช่วงวันที่ · รูปไอคอนอยู่ใน GitHub โฟลเดอร์ <b>fest/</b> · ตรุษจีน/ลอยกระทง วันที่เปลี่ยนทุกปี (แก้ได้) · ผู้ใช้เห็นภายใน 5 นาที</div>
+   ${a.items.map(it=>{const s=st(it);return`<div class="frow ${s[0]==='on'?'now':''} ${it.on?'':'off'}" data-k="${it.key}" data-y="${it.year}"><span class="fic" data-ic="${it.key}">${FICO[it.key]||''}</span>
+     <div class="fmain"><div class="fh"><b>${esc(it.name)}</b><span class="fst ${s[0]}">${s[1]}</span></div>
+     <div class="fin"><input type="date" data-f="from" value="${it.from}"> – <input type="date" data-f="to" value="${it.to}"><input class="fg" data-f="greet" maxlength="60" value="${esc(it.greet)}"></div></div>
+     <div class="fact"><label class="fsw"><input type="checkbox" data-f="on" ${it.on?'checked':''}></label><button data-pv="${it.key}">👁 ทดลองดู</button></div></div>`}).join('')}
+   <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><button class="btn sec" id="fOff">ปิดตัวอย่าง</button><button class="btn" id="fSave">บันทึก</button></div></div>`;
+  $$('[data-ic]').forEach(async x=>{const u=await festImg(x.dataset.ic);if(u){x.style.setProperty('--fimg','url("'+u+'")');x.textContent=''}});
+  $$('[data-pv]').forEach(b=>b.onclick=()=>{const x=b.closest('.frow');applyFest({key:b.dataset.pv,greet:x.querySelector('[data-f=greet]').value},true)});
+  $('#fOff').onclick=()=>{FEST=null;applyFest(null);toast('ปิดตัวอย่างแล้ว')};
+  $('#fSave').onclick=async()=>{const items=$$('.frow[data-k]').map(x=>({key:x.dataset.k,year:+x.dataset.y,on:x.querySelector('[data-f=on]').checked,from:x.querySelector('[data-f=from]').value,to:x.querySelector('[data-f=to]').value,greet:x.querySelector('[data-f=greet]').value}));
+    const b=$('#fSave');b.disabled=true;try{FADM=await gs('api_festSave',EXU,EXP,{all:$('#fAll').checked,items});renderFest();execMsg('บันทึกแล้ว ✓',1);setTimeout(()=>execMsg(''),2500)}catch(e){execMsg(e.message||'บันทึกไม่สำเร็จ')}b.disabled=false}}
 function svCard(s){const v=s.survey;if(!v)return'';const on=k=>v[k]?'checked':'',dis=EXA?'':'disabled';
   return `<div class="card noprint" style="margin:10px 0"><h4 style="margin:0 0 8px">⚙️ ตั้งค่าแบบประเมิน <small style="font-weight:400;color:var(--mut)">${EXA?'':'(เฉพาะบัญชี admin ปรับได้)'}</small></h4>
    <div class="sv"><label>ประเมินเที่ยวรถ <span>${v.trip?'<b style="color:#16a34a">เปิด</b>':'<b style="color:var(--red)">ปิด</b>'} <input type="checkbox" role="switch" data-k="trip" ${on('trip')} ${dis}></span></label>
@@ -1289,7 +1336,7 @@ function maybeAsk(){if(RS)return;const now=Date.now(),st=LSg('busRS',{}),today=S
     const c=Object.values(seen).filter(i=>!i.c&&i.end&&i.end<now&&now-i.end<2*864e5&&!rated[i.key]&&!sk[i.key]).sort((a,b)=>b.end-a.end)[0];
     if(c){st.day=today;st.tripLast=now;LSs('busRS',st);openRS({kind:'trip',info:c});return}}
   if(S.survey.app&&st.days.length>=3&&st.appDone!==(S.survey.appRound||1)&&now>=(st.appNext||0)){st.day=today;LSs('busRS',st);openRS({kind:'app'})}}
-function applyInit(m){S.today=m.today;S.dates=m.dates||[];if(m.vtypes)S.vt=m.vtypes;if(m.data&&m.data.survey)setSurvey(m.data.survey);(m.drivers||[]).forEach(d=>S.drivers[d.first]=d);}
+function applyInit(m){S.today=m.today;S.dates=m.dates||[];if(m.vtypes)S.vt=m.vtypes;if(m.data&&m.data.survey)setSurvey(m.data.survey);if(m.data&&'fest' in m.data)setFest(m.data.fest);(m.drivers||[]).forEach(d=>S.drivers[d.first]=d);}
 (async function(){
   setHH();S.from=S.today;S.to=S.today;$('#cDate').value=S.today;
   try{const c=JSON.parse(localStorage.getItem('busCache')||'null');
