@@ -467,6 +467,14 @@ body.fest nav.capsule button.k3 .ic{background-position:66.67% 50%}body.fest nav
  background:#fff;color:#13238f;font:600 14.5px Kanit,system-ui,sans-serif;padding:8px 16px;border-radius:999px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
  box-shadow:0 10px 24px -10px rgba(19,35,143,.55);border:1px solid #e0e7ff;transition:all .35s ease}
 .fgreet.on{opacity:1;transform:translate(-50%,0)}
+.fxl{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;transition:opacity .8s}.fxl.out{opacity:0}
+.fxp{position:absolute;top:-40px;will-change:transform;animation:fxfall linear forwards;line-height:1}
+.fxp.sn{border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(19,35,143,.45)}.fxp.cf{border-radius:2px}
+@keyframes fxfall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.fxf{position:absolute;left:100vw;width:min(260px,62vw);animation:fxfly 6.5s cubic-bezier(.45,.05,.55,.95) forwards}
+.fxf img{width:100%;display:block;animation:fxbob .6s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+@keyframes fxfly{to{transform:translateX(calc(-100vw - 110%))}}
+@keyframes fxbob{from{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(6px) rotate(3deg)}}
 .frow{display:flex;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);border-radius:10px}.frow.now{background:#fff7ed}.frow.off{opacity:.6}
 .fic{width:44px;height:44px;flex:none;border-radius:12px;background:#fff var(--fimg,none) no-repeat 0% 50%/400% auto;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
 .fmain{flex:1;min-width:0}.fh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fst{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--pan2);color:var(--mut)}.fst.on{background:#e0e7ff;color:#13238f;font-weight:600}.fst.off{background:#fef3c7;color:#92400e}
@@ -1166,7 +1174,16 @@ async function applyFest(f,preview){const b=document.body;
   if(!f){b.classList.remove('fest');$$('nav.capsule .ic').forEach(x=>x.style.backgroundImage='');return}
   const u=await festImg(f.key);if(!u){if(preview)toast('ยังไม่มีรูป fest/'+f.key+'.png ใน GitHub');return}
   $$('nav.capsule .ic').forEach(x=>x.style.backgroundImage='url("'+u+'")');b.classList.add('fest');
-  const seen=LSg('busFest',{}),d=S.today||'';if(preview||seen[f.key]!==d){if(!preview){seen[f.key]=d;LSs('busFest',seen)}festGreet(f.greet)}}
+  const seen=LSg('busFest',{}),d=S.today||'';if(preview||seen[f.key]!==d){if(!preview){seen[f.key]=d;LSs('busFest',seen)}festGreet(f.greet);if(preview||f.anim!==false)festFx(f.key)}}
+const FXP={xmas:['sn'],newyear:['cf'],cny:['🧧','🌸','🪙'],songkran:['💧','💦'],loy:['✨','🪷'],mother:['🤍','🌼'],father:['💛','🌼']};
+function festFx(k){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  const old=$('#fxl');if(old)old.remove();const L=document.createElement('div');L.id='fxl';L.className='fxl';const P=FXP[k]||[],cols=['#f472b6','#fbbf24','#60a5fa','#a78bfa','#34d399','#fb923c'];
+  for(let i=0;i<(P[0]==='sn'?60:P[0]==='cf'?55:26);i++){const s=document.createElement('span'),t=P[i%P.length],z=Math.random();s.className='fxp';
+    if(t==='sn'){s.classList.add('sn');const r=3+z*6;s.style.width=s.style.height=r+'px'}else if(t==='cf'){s.classList.add('cf');s.style.width='7px';s.style.height='12px';s.style.background=cols[i%cols.length]}else{s.textContent=t;s.style.fontSize=(14+z*12)+'px'}
+    s.style.left=(Math.random()*100)+'vw';s.style.setProperty('--dx',((Math.random()-.5)*80)+'px');s.style.setProperty('--r',((Math.random()-.5)*720)+'deg');
+    s.style.animationDuration=(3.5+Math.random()*3)+'s';s.style.animationDelay=(Math.random()*2.5)+'s';L.appendChild(s)}
+  const im=new Image();im.onload=()=>{const f=document.createElement('div');f.className='fxf';f.style.top=(14+Math.random()*16)+'vh';f.appendChild(im);L.appendChild(f)};im.src=FEST_URL+'fly-'+k+'.png';
+  document.body.appendChild(L);setTimeout(()=>L.classList.add('out'),7200);setTimeout(()=>L.remove(),8200)}
 function festGreet(t){if(!t)return;let g=$('#fgreet');if(!g){g=document.createElement('div');g.id='fgreet';g.className='fgreet';document.body.appendChild(g)}
   g.textContent=t;requestAnimationFrame(()=>g.classList.add('on'));clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('on'),5000)}
 function setFest(f){const k=f?f.key+'|'+f.greet:'';if(FEST===k)return;FEST=k;applyFest(f)}
@@ -1175,7 +1192,7 @@ async function renderFest(reload){const P=$('#admPanel');if(!FADM||reload){P.inn
   const a=FADM,T=new Date(a.today+'T12:00:00'),dd=s=>Math.round((new Date(s+'T12:00:00')-T)/864e5);
   const st=it=>!it.from?['off','ยังไม่ได้ใส่วันที่ปีนี้']:!it.on||!a.all?['','ปิดอยู่']:a.today>=it.from&&a.today<=it.to?['on','กำลังแสดงอยู่']:['','อีก '+dd(it.from)+' วัน'];
   P.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><b style="font-size:16px;color:var(--time)">🎉 ไอคอนเมนูตามเทศกาล</b>
-   <label class="fsw">เปิดใช้ทั้งหมด <input type="checkbox" id="fAll" ${a.all?'checked':''}></label></div>
+   <span style="display:flex;gap:14px;flex-wrap:wrap"><label class="fsw">แอนิเมชันตอนเปิดแอป <input type="checkbox" id="fAnim" ${a.anim!==false?'checked':''}></label><label class="fsw">เปิดใช้ทั้งหมด <input type="checkbox" id="fAll" ${a.all?'checked':''}></label></span></div>
    <div style="font-size:13px;color:var(--mut);margin-bottom:8px">เปลี่ยนเองอัตโนมัติตามช่วงวันที่ · รูปไอคอนอยู่ใน GitHub โฟลเดอร์ <b>fest/</b> · ตรุษจีน/ลอยกระทง วันที่เปลี่ยนทุกปี (แก้ได้) · ผู้ใช้เห็นภายใน 5 นาที</div>
    ${a.items.map(it=>{const s=st(it);return`<div class="frow ${s[0]==='on'?'now':''} ${it.on?'':'off'}" data-k="${it.key}" data-y="${it.year}"><span class="fic" data-ic="${it.key}">${FICO[it.key]||''}</span>
      <div class="fmain"><div class="fh"><b>${esc(it.name)}</b><span class="fst ${s[0]}">${s[1]}</span></div>
@@ -1186,7 +1203,7 @@ async function renderFest(reload){const P=$('#admPanel');if(!FADM||reload){P.inn
   $$('[data-pv]').forEach(b=>b.onclick=()=>{const x=b.closest('.frow');applyFest({key:b.dataset.pv,greet:x.querySelector('[data-f=greet]').value},true)});
   $('#fOff').onclick=()=>{FEST=null;applyFest(null);toast('ปิดตัวอย่างแล้ว')};
   $('#fSave').onclick=async()=>{const items=$$('.frow[data-k]').map(x=>({key:x.dataset.k,year:+x.dataset.y,on:x.querySelector('[data-f=on]').checked,from:x.querySelector('[data-f=from]').value,to:x.querySelector('[data-f=to]').value,greet:x.querySelector('[data-f=greet]').value}));
-    const b=$('#fSave');b.disabled=true;try{FADM=await gs('api_festSave',EXU,EXP,{all:$('#fAll').checked,items});renderFest();execMsg('บันทึกแล้ว ✓',1);setTimeout(()=>execMsg(''),2500)}catch(e){execMsg(e.message||'บันทึกไม่สำเร็จ')}b.disabled=false}}
+    const b=$('#fSave');b.disabled=true;try{FADM=await gs('api_festSave',EXU,EXP,{all:$('#fAll').checked,anim:$('#fAnim').checked,items});renderFest();execMsg('บันทึกแล้ว ✓',1);setTimeout(()=>execMsg(''),2500)}catch(e){execMsg(e.message||'บันทึกไม่สำเร็จ')}b.disabled=false}}
 function svCard(s){const v=s.survey;if(!v)return'';const on=k=>v[k]?'checked':'',dis=EXA?'':'disabled';
   return `<div class="card noprint" style="margin:10px 0"><h4 style="margin:0 0 8px">⚙️ ตั้งค่าแบบประเมิน <small style="font-weight:400;color:var(--mut)">${EXA?'':'(เฉพาะบัญชี admin ปรับได้)'}</small></h4>
    <div class="sv"><label>ประเมินเที่ยวรถ <span>${v.trip?'<b style="color:#16a34a">เปิด</b>':'<b style="color:var(--red)">ปิด</b>'} <input type="checkbox" role="switch" data-k="trip" ${on('trip')} ${dis}></span></label>
